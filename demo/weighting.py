@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import math
 from itertools import permutations
-from typing import Dict, Mapping, Sequence, Tuple
+from typing import Dict, Mapping, Sequence, Tuple, TypedDict
 
 MODALITIES: Tuple[str, str, str] = ('T', 'A', 'V')
 CRITERION_INDICES: Tuple[int, ...] = (0, 1, 2, 3)
@@ -148,7 +148,14 @@ def gated_pairwise_multipliers(
 # --------------------------------------------------------------------------
 # Synthetic inputs (hand-written; NOT Jev outputs and NOT DAIC-WOZ data).
 # --------------------------------------------------------------------------
-SYNTHETIC_SLOTS = [
+class SyntheticSlot(TypedDict):
+    slot: str
+    eligible: bool
+    criteria: Mapping[str, Sequence[float]]
+    sufficiency: Mapping[str, float]
+
+
+SYNTHETIC_SLOTS: list[SyntheticSlot] = [
     {
         'slot': 'synthetic-1 (all sources judged sufficient)',
         'eligible': True,

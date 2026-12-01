@@ -1,58 +1,89 @@
 # Limitations and provenance
 
-## Limitations of the study, as stated in or following directly from the manuscript
+This page states what the study and this repository do and do not support, and where each artifact comes from. The basis throughout is manuscript version V2_8 of *Jev-Guided Modality Weighting from Multimodal Observation Descriptions for Depression Detection* (Je-Oh Chun and Sang-Woong Lee, Gachon University; ICNGC 2026 manuscript).
 
-- **Small evaluation sets.** Performance is reported for 32 development and 46 test participants, with 11 and 14 positive labels.
-- **No consistent advantage.** The manuscript states that Jev weighting has the highest mean test Macro-F1 in one evaluated setting, and that the advantage is not consistent across metrics or configurations.
-- **Exploratory intervals.** All 11 paired bootstrap intervals include zero, and they are not adjusted for multiple comparisons. The comparison of the best Jev condition with No adjustment is not among the reported contrasts.
-- **Seed variation.** Entries are means and sample standard deviations over five separately evaluated models, not an ensemble.
-- **Capacity and pretraining are not matched.** The learned gate receives the same records as Jev, so the comparison matches input information but not model capacity or pretraining.
-- **Weight pairing has little effect on fitted models.** In the exchange diagnostic, predictions change little when weight vectors are exchanged.
-- **Development and test can disagree.** For example, on Base interpretability, Location 2 has the higher development Macro-F1 and Location 1 the higher test Macro-F1.
-- **Case study is illustrative.** Participant-level predictions aggregate all 85 slots in separately trained models and do not isolate the causal effect of weighting one response.
-- **Record descriptions are not clinical norms.** Low, typical, and high marks summarize the training distribution.
-- **Labels and scope.** Labels are PHQ-8 screening labels from a single corpus. Nothing here supports clinical use.
-- **Design choices that affect interpretation.** Unanswered slots are not masked in attention or pooling, and Location 1 scales an attention row without renormalization.
+## Limitations of the study
 
-## Limitations of this repository
+- **Small evaluation sets.** 32 development and 46 test participants. Differences of a few hundredths in Macro-F1 correspond to very few participants.
+- **Exploratory contrasts.** The 11 paired contrasts in [`contrasts_en_V2_8_Codex.tex`](../results/contrasts_en_V2_8_Codex.tex) are exploratory. All 11 bootstrap intervals include zero and none is adjusted for multiple comparisons.
+- **Missing direct contrast.** The comparison between the best Jev condition and No adjustment is not among the 11 contrasts.
+- **Inconsistent advantage.** The Jev condition with the highest mean test Macro-F1 (0.6928) has lower test AP (0.6056) than No adjustment (0.6195) and the corresponding learned gate (0.6293).
+- **Small effect of response-specific weights on fitted models.** Exchanging weight vectors changes mean Macro-F1 by at most 0.0046 in absolute value, and the largest decision-change rate is about 1.73% ([`diagnostics_en_V2_8_Codex.tex`](../results/diagnostics_en_V2_8_Codex.tex)).
+- **Single dataset.** All experiments use DAIC-WOZ. Generalization to other interview protocols, languages, or populations was not tested.
+- **Screening labels.** Labels come from a screening questionnaire and are not clinical diagnoses. The models are not diagnostic tools.
+- **One Jev version.** Weights come from `jev-1.13.0` without fine-tuning. Other versions may give different assessments.
+- **Learned-gate comparison.** The learned gate matches the input information given to Jev, not model capacity or pretraining.
 
-- It does not reproduce the paper end to end, and no claim of reproduction is made.
-- It contains no DAIC-WOZ data, no features, no observation records or templates, no Jev prompts or outputs, no predictor, and no training or evaluation code.
-- The demo covers the score-to-multiplier arithmetic only. Its inputs are hand-written.
-- The result tables are static copies. Nothing in this repository regenerates or verifies them.
-- The tables need the LaTeX preamble of the paper (for example the `array` package) to compile.
+## Limitations of the repository
 
-## Assumptions made by the demo
+### Historical environment
 
-These are readings of the manuscript text by the authors of this repository. They are not specifications of Jev or of the experiment code.
+The experiments were run in a specific past software and hardware environment. The files in [`requirements/`](../requirements/) record that environment:
 
-1. One pairwise comparison is represented as four probabilities that sum to one: prefer the first-presented modality, prefer the second, equal relevance, and insufficient information.
-2. Averaging over presentation orders is an unweighted mean of the two orders.
-3. The eligibility and sufficiency fallback is applied to the pairwise protocol in the same way as to scoring. The zero-denominator condition applies to scoring only.
-4. Below 0.5 is read strictly, so a sufficiency probability of exactly 0.5 does not trigger the fallback.
-5. Inputs are validated (probabilities sum to one, scores in [0, 3]); the manuscript does not describe input validation.
+| File | Purpose |
+|---|---|
+| [`hique-conda.yml`](../requirements/hique-conda.yml) | Conda environment for the predictor |
+| [`hique-notebook.txt`](../requirements/hique-notebook.txt), [`hique-notebook-lock.txt`](../requirements/hique-notebook-lock.txt) | Notebook environment and its lock file |
+| [`hique-author-constraints.txt`](../requirements/hique-author-constraints.txt) | Version constraints for the predictor code |
+| [`features.txt`](../requirements/features.txt) | Feature-extraction dependencies |
+| [`training.txt`](../requirements/training.txt) | Training dependencies |
+
+These files are records. Package indexes, drivers, and hardware change, so installing from them today may fail or yield different versions. The code is published as it was run and has not been ported to a current environment.
+
+### Private artifacts
+
+The following are required by the experiment scripts and are not included:
+
+| Artifact | Reason for exclusion |
+|---|---|
+| DAIC-WOZ recordings, transcripts, and features | Distributed only by the official distributor under its own agreement |
+| Observation records derived from participants | Derived from restricted data |
+| Jev outputs and caches | Derived from restricted data; depend on `jev-1.13.0` |
+| Trained checkpoints (100 fits) | Trained on restricted data |
+| Participant-level predictions and bootstrap resamples | Participant-level information |
+
+Paths and identifiers in the experiment code refer to the original storage layout and will not resolve elsewhere.
+
+### No turnkey reproduction
+
+The released aggregates regenerate the manuscript tables. Recomputing those aggregates from interviews would require DAIC-WOZ access, regeneration of the records and Jev outputs with the same Jev version and the interface in [`jev_contract_2026-10-10.json`](../experiments/jev_router/jev_contract_2026-10-10.json), a compatible environment, and retraining of all configurations. Results of such a rerun may differ from those reported.
+
+### What can be verified here
+
+- The experiment code and protocol files as used ([`METHOD_MAP.md`](METHOD_MAP.md)).
+- Aggregate results: [`public_summary.json`](../results/test_evaluation/public_summary.json), [`test_results_table.csv`](../results/test_evaluation/test_results_table.csv), and the three manuscript tables.
+- The unit tests in [`tests/`](../tests/) (Python 3 and `numpy`).
+- The arithmetic of the score-to-multiplier conversion through [`demo/weighting.py`](../demo/weighting.py) (Python 3, standard library).
+
+## Scope of the synthetic example
+
+[`demo/weighting.py`](../demo/weighting.py) covers one stage of the method: converting Jev scores to modality multipliers.
+
+- Its inputs are hand-written probabilities, not Jev outputs and not derived from any participant.
+- Scores are computed as probability-weighted means over the four ordered criterion indices 0 to 3.
+- Eligibility and sufficiency (Noul) probabilities are supplied as inputs; the neutral fallback applies when a response is ineligible, any sufficiency probability is below 0.5, or the scoring denominator is zero.
+- The pairwise case allocates preference probability plus half of the equal-relevance and insufficient-information probabilities, averaged over both presentation orders.
+- Applying Eq. (1) to the rounded case-study scores from the manuscript (2.30, 1.69, 1.16) yields 1.34, 0.98, 0.68. The scores are copied from the manuscript, so this checks the equation, not the scores.
+
+It is independent of the experiment code and its outputs are not experimental results.
 
 ## Provenance
 
-| Artifact | Source | Modified? |
-|---|---|---|
-| `results/performance_en_V2_8_Codex.tex` | Manuscript float, original filename | No, verbatim |
-| `results/contrasts_en_V2_8_Codex.tex` | Manuscript float, original filename | No, verbatim |
-| `results/diagnostics_en_V2_8_Codex.tex` | Manuscript float, original filename | No, verbatim |
-| `docs/*.md`, `README.md`, `results/README.md` | Written for this repository from manuscript sections `03_method_V2_8_Codex.tex`, `04_experimental_setup_V2_8_Codex.tex`, `05_results_V2_8_Codex.tex` | Paraphrase and summary |
-| `demo/weighting.py`, `tests/test_weighting.py` | Written for this repository | Original |
-| Case-study values in the demo (scores 2.30, 1.69, 1.16; sufficiency 0.87, 0.73, 0.69; weights 1.34, 0.98, 0.68) | Quoted from the manuscript Results text | Copied as rounded there |
-| All other numbers in the demo | Invented for illustration | Synthetic |
+| Artifact | Origin |
+|---|---|
+| [`experiments/jev_router/development_v2/`](../experiments/jev_router/development_v2/) | Development-stage experiment code and protocol, as run |
+| [`experiments/jev_router/hique_v10/`](../experiments/jev_router/hique_v10/) | Predictor, Jev adapter, and training code and protocol, as run |
+| [`experiments/jev_router/test_evaluation/`](../experiments/jev_router/test_evaluation/) | Test-stage evaluation code and protocol, as run |
+| [`experiments/jev_router/jev_contract_2026-10-10.json`](../experiments/jev_router/jev_contract_2026-10-10.json) | Jev interface contract used by the experiments |
+| [`experiments/hique/v10_input_resolution_study/`](../experiments/hique/v10_input_resolution_study/) | Input-resolution study code, as run |
+| [`results/test_evaluation/public_summary.json`](../results/test_evaluation/public_summary.json), [`test_results_table.csv`](../results/test_evaluation/test_results_table.csv) | Output of the test evaluation |
+| [`results/performance_en_V2_8_Codex.tex`](../results/performance_en_V2_8_Codex.tex), [`contrasts_en_V2_8_Codex.tex`](../results/contrasts_en_V2_8_Codex.tex), [`diagnostics_en_V2_8_Codex.tex`](../results/diagnostics_en_V2_8_Codex.tex) | English LaTeX floats of manuscript version V2_8, original filenames, unmodified |
+| [`assets/framework.png`](../assets/framework.png) | Framework figure of the manuscript |
+| [`demo/weighting.py`](../demo/weighting.py), [`tests/test_weighting.py`](../tests/test_weighting.py) | Written for this repository |
+| [`tests/test_jev_v2_descriptors.py`](../tests/test_jev_v2_descriptors.py), [`tests/test_jev_v2_judgments.py`](../tests/test_jev_v2_judgments.py) | Unit tests of the development-stage code |
+| [`requirements/`](../requirements/) | Records of the historical environment |
+| [`METHOD_MAP.md`](METHOD_MAP.md), [`COMPARISONS.md`](COMPARISONS.md), [`DATA_ACCESS.md`](DATA_ACCESS.md), this file | Written from the method, experimental-setup, and results sections of manuscript version V2_8 |
 
-External components named by the manuscript and not included here: DAIC-WOZ, `jev-1.13.0`, RoBERTa, openSMILE with eGeMAPSv02, OpenFace, and the HiQuE predictor from which the common predictor is derived.
+## Bibliographic status
 
-The repository layout was modelled on two public repositories named by the maintainers. Nothing was copied from them.
-
-## Status statements this repository does not make
-
-- No DOI is assigned or implied.
-- No license is granted; none has been specified.
-- No statement is made about peer review, acceptance, or publication.
-- No new scores are reported.
-
-Related examples: [participant-level evaluation](https://github.com/Nesma876/Multimodal-Depression-Screening-Text-Facial-Behavior-and-Prosodic-Fusion) and [preprocessing and evaluation](https://github.com/JALLAGLAG/lightweight-depression-detection-3d-landmarks).
+The work is an ICNGC 2026 manuscript. No license has been specified. DAIC-WOZ and Jev are governed by their own terms.

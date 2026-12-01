@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "study_id": "hique_jev_four_lane_v2",
+  "status": "preparation_only",
+  "launch_enabled": false,
+  "research_question": "How do per-QA multimodal serialization, Jev judgments and modality gains change participant-level depression detection?",
+  "discarded_plan": ".omx/plans/hique-domain-serialization-2026-10-10.md",
+  "scope": {
+    "patient_inference_this_preparation": false,
+    "api_calls_this_preparation": false,
+    "feature_extraction_this_preparation": false,
+    "package_installation_this_preparation": false,
+    "model_download_this_preparation": false,
+    "synthetic_unit_checks_allowed": true,
+    "patient_model_training_this_preparation": false,
+    "synthetic_optimizer_steps_in_existing_regression_tests": true,
+    "bulk_execution_in_this_preparation": false
+  },
+  "cohort": {
+    "train": 107,
+    "dev": 32,
+    "train_positive": 30,
+    "selected_qa": 5387,
+    "legacy_eligible_qa": 5364,
+    "test_evaluation": false,
+    "eligibility": "Keep the frozen V1 cohort and eligibility; unavailable new measurements/captions remain explicitly unknown, never remove participants."
+  },
+  "training": {
+    "seeds": [
+      101,
+      211,
+      307,
+      401,
+      503
+    ],
+    "epochs": 100,
+    "batch_size": 8,
+    "learning_rate": 0.0002,
+    "dropout": 0.5,
+    "augmented_rows": 167,
+    "joint_masked_slots": 10,
+    "checkpoint": "first minimum dev categorical cross entropy",
+    "decision_threshold": 0.5,
+    "classifier_head_dimension": 12,
+    "same_initialization_and_schedule": true
+  },
+  "placements": {
+    "query_row": "v1 second-unimodal-attention query-row gain",
+    "final_representation": "gain after both unimodal blocks, before concatenation/GAP",
+    "source_value": "prepared exploratory adapter; not in the core condition matrix"
+  },
+  "fixed_later_stage_placement": "final_representation",
+  "adaptive_dev_winner_selection": false,
+  "profiles": {
+    "E0": {
+      "audio_temporal": false,
+      "visual_events": false,
+      "audio_caption": false,
+      "provider_state": "exact canonical legacy DESC"
+    },
+    "EA": {
+      "audio_temporal": true,
+      "visual_events": false,
+      "audio_caption": false
+    },
+    "EV": {
+      "audio_temporal": false,
+      "visual_events": true,
+      "audio_caption": false
+    },
+    "EAV": {
+      "audio_temporal": true,
+      "visual_events": true,
+      "audio_caption": false
+    },
+    "EAVC": {
+      "audio_temporal": true,
+      "visual_events": true,
+      "audio_caption": true
+    }
+  },
+  "text_policy": {
+    "current_question_and_retained_answer_unchanged": true,
+    "max_content_tokens": 510,
+    "parent_question_in_core": false,
+    "previous_answers_in_core": false,
+    "participant_relative_features_in_core": false,
+    "reason": "Avoid changing text evidence and augmentation dependencies while isolating the four selected development lanes."
+  },
+  "evidence_spec": {
+    "audio_temporal": {
+      "source": "original selected AUDIO response spans",
+      "window_seconds": 2.0,
+      "hop_seconds": 2.0,
+      "minimum_window_seconds": 0.5,
+      "selection": "Within each original contiguous span form nonoverlapping windows; keep first, middle (floor((N-1)/2)) and last distinct candidate indices over the chronological list, at most three windows per QA. No concatenation across gaps.",
+      "features": "same nine named eGeMAPSv02 functionals as V1, extracted separately for each selected contiguous window",
+      "reference": "separate train-only window-measurement Q25/Q75, minimum20 valid values; do not reuse whole-response thresholds",
+      "not_claimed": [
+        "full temporal trajectory",
+        "word-level audio alignment",
+        "pause duration between response spans"
+      ],
+      "schema_aggregation_name": "window_functional",
+      "required_reference_fields": "window_reference plus category on each observed window functional; train-only window population, not legacy whole-response bins"
+    },
+    "visual_events": {
+      "sources": [
+        "CLNF_AUs",
+        "CLNF_pose"
+      ],
+      "quality": "success==1 and all fields needed for a statistic finite; keep confidence as observed metadata, no tuned confidence threshold",
+      "presence_AUs": [
+        "AU04_c",
+        "AU12_c",
+        "AU15_c",
+        "AU23_c",
+        "AU28_c",
+        "AU45_c"
+      ],
+      "intensity_AUs": [
+        "AU01_r",
+        "AU02_r",
+        "AU04_r",
+        "AU05_r",
+        "AU06_r",
+        "AU09_r",
+        "AU10_r",
+        "AU12_r",
+        "AU14_r",
+        "AU15_r",
+        "AU17_r",
+        "AU20_r",
+        "AU25_r",
+        "AU26_r"
+      ],
+      "presence_summary": [
+        "active fraction over valid covered time",
+        "longest continuous active duration with at least3 consecutive source frames"
+      ],
+      "intensity_summary": [
+        "time-weighted mean per available intensity channel"
+      ],
+      "pose_summary": [
+        "Rx/Ry/Rz median",
+        "Rx/Ry/Rz interquartile range",
+        "median absolute angular velocity within valid adjacent frames"
+      ],
+      "continuity": "Never bridge answer spans, failed frames or gaps exceeding1.5 times the median positive timestamp interval of that source stream. Do not interpolate missing samples.",
+      "temporal_bins": "Three equal-duration bins on the cumulative selected-response time axis; retain original span indices and source-relative times, aggregate contiguous intersections only.",
+      "gaze_in_core": false,
+      "top_k_selection": false,
+      "not_claimed": [
+        "clinical emotion labels",
+        "binary presence inferred from AU intensity",
+        "psychomotor slowing from coordinate variance"
+      ],
+      "pose_derivatives": "Use wrapped angle differences atan2(sin(delta),cos(delta))/dt within each valid contiguous run; require at least3 adjacent differences, otherwise unknown.",
+      "minimum_valid_samples": "At least3 valid frames per local temporal bin for AU/intensity/pose statistics; report unknown otherwise. Compute coverage independently from retained samples.",
+      "schema_aggregation_names": {
+        "AU_intensity_mean": "time_weighted_mean",
+        "pose_center": "median",
+        "pose_spread": "interquartile_range",
+        "pose_speed": "median_absolute_angular_velocity"
+      }
+    },
+    "rendering": {
+      "format": "flat legacy question/text/audio/visual state plus audio.temporal, visual.events, audio.caption and alignment according to profile",
+      "state_budget_roberta_content_tokens": 4096,
+      "no_additional_answer_truncation": true,
+      "overflow_action": "fail preparation; shorten fixed event representation uniformly before any API calls, never pick participants using outcomes",
+      "provenance_local_only": true,
+      "uncomputed_or_failed_new_evidence": "unknown, not zero/negative",
+      "descriptions": "deterministic sample-specific observation statements; caption output is separately labelled model inference"
+    }
+  },
+  "judgments": {
+    "Q0": "exact existing three interpretability Scores plus three Noul questions",
+    "Q1": "three task-relevance Scores with the same assessor and gain normalization",
+    "Q2": "three modality pairs in both orientations: six Choice questions plus the same three Noul questions; average orientation-mapped expected wins",
+    "primary_later_stage": "Q2",
+    "fallback": "same all-neutral gain1 if ineligible, invalid response, or any assessability below0.5",
+    "note": "Q1 vs Q0 isolates rubric target with the same output schema. Q2 vs Q1 compares decision format and aggregation jointly; neither probability nor gain is a calibrated diagnostic reliability."
+  },
+  "controls": {
+    "uniform": "AVT gains1",
+    "learned": "frozen RoBERTa of the exact same serialized state; same v1 Dense32 gate, no Jev outputs",
+    "global_mean": "mean of effective train eligible gains including neutral fallbacks; apply to all eligible QA independent of their API active status",
+    "slot_mean": "train mean per one of85 predictor slots, including fallback; fewer than5 train observations uses global_mean",
+    "augmentation": "Removed slots have zero descriptor/eligibility and gain1 for every source. Core uses no other participant-answer context."
+  },
+  "evaluation": {
+    "primary_contrast": "C_JEV_Q2 - C_LEARNED",
+    "primary_metric": "participant dev macro_f1",
+    "secondary_metrics": [
+      "weighted_f1",
+      "sensitivity",
+      "specificity",
+      "auroc",
+      "average_precision",
+      "brier_score",
+      "categorical_cross_entropy"
+    ],
+    "std_ddof": 1,
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 20261010,
+      "unit": "participant",
+      "stratified": true,
+      "paired_all_conditions_and_model_seeds": true
+    },
+    "diagnostics": {
+      "qa_shuffle_repeats": 100,
+      "same_slot_shuffle_repeats": 100,
+      "move": "complete AVT gain vectors within common eligibility, including neutral fallback",
+      "fixed_checkpoint_replacements": [
+        "uniform",
+        "train_global_mean",
+        "train_slot_mean"
+      ],
+      "layer_readouts": [
+        "attention_update",
+        "first_layernorm",
+        "final_unimodal",
+        "pooled_representation",
+        "prediction"
+      ]
+    },
+    "all_stage_contrasts_prespecified": true,
+    "fresh_independent_test": false,
+    "interpretation": "exploratory after repeated dev and historical test/transcript exposure; CI conditional on fitted models, no clinical validity claim"
+  },
+  "provider": {
+    "transport": "typesafe",
+    "endpoint": "https://api.typesafe.ai/v1/systemone",
+    "request_model": "jev-1.13.0",
+    "response_model": "jev-1.13.0",
+    "new_cache_directory": "Data/runs/hique_jev_development_v2/api_cache",
+    "no_reuse_old_answer_for_new_state_or_questions": true,
+    "new_study_calls": "For core data generate seven distinct profile/judgment combinations; randomize/interleave pairs within technical-dependency blocks. Do not mix providers/revisions. Preserve timestamps and all failures.",
+    "expected_unique_request_sets": 7,
+    "expected_logical_requests": 37548,
+    "pilot": "first50 eligible train QA selected by seed20261010 for each set; included in total and reused once",
+    "schema_minimum_success_rate": 0.95
+  },
+  "caption": {
+    "contract": "caption_contract.json",
+    "local_only": true,
+    "raw_audio_external_upload": false,
+    "expected_qa_descriptions": 5364,
+    "forward_pass_count": "depends on separately recorded chunk count; not claimed to equal QA count",
+    "clinical_caption_labels": false,
+    "runtime_ready": false,
+    "new_dependencies_installed": false,
+    "caption_condition_failure": "report stage4 unavailable; do not silently substitute synthetic, rule-based or remote captions",
+    "metadata_estimated_forward_passes": 14355,
+    "metadata_qa_with_no_valid_chunk": 801,
+    "metadata_covered_duration_fraction": 0.9395034440160254,
+    "precision_probe_order": [
+      "bf16_cpu_offload",
+      "nf4_gpu_if_memory_or_kernel_incompatible"
+    ],
+    "select_using_clinical_performance": false
+  },
+  "orx": {
+    "project": "13b17ce6-dc4c-46d7-8dba-3b4220816c58",
+    "run_command": "python3 experiments/hique/v4_reference_study/run_study.py",
+    "new_nodes_launched": false,
+    "rule": "Future committed child snapshots with fixed command; no main-worktree study execution. Stages descend through the predeclared final-representation anchor, not post-hoc dev winners."
+  },
+  "implementation_status": {
+    "placement_adapters": "prepared_synthetic_checks_only",
+    "inventory": "prepared_read_only_metadata",
+    "judgment_payload_and_gain_helpers": "prepared_offline_only",
+    "rich_feature_extractors": "not_implemented",
+    "serialization_materializer": "not_implemented",
+    "caption_inference_runner": "not_implemented",
+    "study_training_runner": "not_implemented",
+    "orx_launch_dispatch": "not_implemented"
+  },
+  "protected_sources": {
+    "experiments/jev_router/hique_v10/cache_scores.py": "7df629b10c7b7b38cb28247030b0b599617a8a41677f42585638078db6705f4f",
+    "experiments/jev_router/hique_v10/serialize.py": "66d970f996a6445f976f0a6dbe20f731c17b7aad996c10157750ddd0567feb4a",
+    "experiments/jev_router/hique_v10/evaluate.py": "da701d83d064a215215fb37fa4d7d5af4c3b2eca3e23ca8ba96e9c2334de45c8",
+    "experiments/jev_router/hique_v10/experiment.py": "e469a99f12c6d6ab3a2931335e786df1811a13d6323b8f913c871859293b4de7",
+    "experiments/jev_router/hique_v10/__init__.py": "3f22fceef37e4b603e42f44c17948ca31d463293742477ff65edfea230e04344",
+    "experiments/jev_router/hique_v10/launch.py": "e27b563e46a314888e18b363d8c012223270002548d24e175b0561831bd65d2d",
+    "experiments/jev_router/hique_v10/sidecar.py": "b5cb53e8a826dc176f469c9cd50a0a718bb04663fed1a0c9530b04b86d56b6e0",
+    "experiments/jev_router/hique_v10/model.py": "e29467211a6756bc018251967a036fc1eb676bf77a2e06b811506d801628a1d7",
+    "experiments/jev_router/hique_v10/jev_adapter.py": "60dc76226fe38e95aaee5ba63766617a3a17059c1d4db25ff0fdedeb550a7866",
+    "experiments/jev_router/hique_v10/verify_preflight.py": "81075e987050714717978cd72584c81ea77cc1326fc6c6e2577ac1d0e79cf23f",
+    "experiments/jev_router/jev_contract_2026-10-10.json": "6842f87e1435f346c2b0ec16520dcfdf45fa6b538fbc59ded4450022cc34bbd2",
+    "experiments/hique/paper_baseline_2026-10-10.json": "504b91daab2c7dda7bd5c355bd6c97bbc581d0509a23164b6a3e1e61189b9855",
+    "experiments/hique/v9_interpretation_study/pipeline.ipynb": "6aa294cb7e6887ffd3c9cd653bf9524eaa84b68139773fa609d19f055d949455",
+    "experiments/hique/v10_input_resolution_study/experiment.py": "2152d2149c1c3240ef51feb41e87511a81c2707d9a6586318809c856199334f0"
+  },
+  "stage_fit_budget": {
+    "1": 40,
+    "2": 40,
+    "3": 20,
+    "4": 20,
+    "total": 120
+  }
+}

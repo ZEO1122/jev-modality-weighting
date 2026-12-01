@@ -1,2 +1,11 @@
 __pycache__/
 *.pyc
+.env
+Data/
+private/
+.tmp/
+outputs/
+*.npz
+*.h5
+*.ckpt
+build/

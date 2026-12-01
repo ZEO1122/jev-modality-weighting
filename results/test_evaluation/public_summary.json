@@ -1,0 +1,2690 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "publication_scope": "aggregate_fields_only",
+  "source_sha256": {
+    "test_results": "5cab612c4b0c0c2998ebe9fbcaf84da0aa6b564f7ec70abde3fef0f987fe4649",
+    "report_source": "bf0134a2b0e6b17d65d0f54a220640bc6706746fe0e7da9ccf131a7091379d63",
+    "dev_hique_v10": "c2762cc81f80183767e74ec15180ae0c8d1a6fa6b632157d73f5e484520a3777",
+    "dev_jev_v1": "c1eb253f389136ae3651a1886fffe5a3c41f7909ddda8c484a13804df76b09dc",
+    "dev_jev_v2": "e63edf848403067c6cf3dc8048de0b46a61f3f8877f9110855b85daf617bbe82"
+  },
+  "condition_count": 26,
+  "evaluated_checkpoints": 130,
+  "test_participants": 46,
+  "positive_participants": 14,
+  "negative_participants": 32,
+  "seeds": [
+    101,
+    211,
+    307,
+    401,
+    503
+  ],
+  "std_ddof": 1,
+  "ensemble": false,
+  "retrained": false,
+  "test_informs_model_choice": false,
+  "prior_test_exposure": true,
+  "bootstrap": {
+    "replicates": 10000,
+    "unit": "participant",
+    "stratified": true,
+    "shared_across_conditions_and_seeds": true
+  },
+  "conditions": [
+    {
+      "condition_id": "hique_v10/LAST",
+      "display_name": "HiQuE V10 LAST · cross-modal attention 유지",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.63902062400201,
+          "sample_sd": 0.03940879727432669
+        },
+        "sensitivity": {
+          "mean": 0.5,
+          "sample_sd": 0.15152288168283162
+        },
+        "specificity": {
+          "mean": 0.7875,
+          "sample_sd": 0.13870213138232593
+        },
+        "average_precision": {
+          "mean": 0.5948612997638794,
+          "sample_sd": 0.06932217606355393
+        },
+        "positive_f1": {
+          "mean": 0.4981203007518797,
+          "sample_sd": 0.05763729936879763
+        },
+        "accuracy": {
+          "mean": 0.7,
+          "sample_sd": 0.05833220810869016
+        },
+        "auroc": {
+          "mean": 0.7214285714285714,
+          "sample_sd": 0.04009788525328632
+        },
+        "macro_precision": {
+          "mean": 0.6633543539793539,
+          "sample_sd": 0.052590286559590166
+        },
+        "macro_recall": {
+          "mean": 0.64375,
+          "sample_sd": 0.03259998601242342
+        },
+        "weighted_f1": {
+          "mean": 0.694155533099887,
+          "sample_sd": 0.046555517514604815
+        },
+        "weighted_precision": {
+          "mean": 0.7114371136110267,
+          "sample_sd": 0.03297674134489061
+        },
+        "weighted_recall": {
+          "mean": 0.7,
+          "sample_sd": 0.05833220810869016
+        },
+        "gmean": {
+          "mean": 0.6135664376614057,
+          "sample_sd": 0.05132805211237841
+        },
+        "brier_score": {
+          "mean": 0.19795634894118896,
+          "sample_sd": 0.03398167527951165
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.6023767027312532,
+          "sample_sd": 0.08878526233782173
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.7106804513316142,
+        "sample_sd": 0.0711003675129151
+      },
+      "test_minus_dev_macro_f1": -0.07165982732960419,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.526758515046262,
+        0.7390635357644164
+      ]
+    },
+    {
+      "condition_id": "jev_v1/R0",
+      "display_name": "V1 · cross-modal attention 제거 · 균등 가중치",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.664916935023455,
+          "sample_sd": 0.09051203824287743
+        },
+        "sensitivity": {
+          "mean": 0.5428571428571428,
+          "sample_sd": 0.1083267920578793
+        },
+        "specificity": {
+          "mean": 0.7875,
+          "sample_sd": 0.0894863816454772
+        },
+        "average_precision": {
+          "mean": 0.6195499227641045,
+          "sample_sd": 0.09814674136721858
+        },
+        "positive_f1": {
+          "mean": 0.538752688172043,
+          "sample_sd": 0.11469095645743212
+        },
+        "accuracy": {
+          "mean": 0.7130434782608696,
+          "sample_sd": 0.08613744676590847
+        },
+        "auroc": {
+          "mean": 0.7441964285714285,
+          "sample_sd": 0.07173483449198051
+        },
+        "macro_precision": {
+          "mean": 0.6687089930015894,
+          "sample_sd": 0.0953902065592903
+        },
+        "macro_recall": {
+          "mean": 0.6651785714285714,
+          "sample_sd": 0.08852916078148189
+        },
+        "weighted_f1": {
+          "mean": 0.714285553356616,
+          "sample_sd": 0.08144566343224637
+        },
+        "weighted_precision": {
+          "mean": 0.7186653369266475,
+          "sample_sd": 0.07812081535911788
+        },
+        "weighted_recall": {
+          "mean": 0.7130434782608696,
+          "sample_sd": 0.08613744676590847
+        },
+        "gmean": {
+          "mean": 0.652352950658778,
+          "sample_sd": 0.09068134393056725
+        },
+        "brier_score": {
+          "mean": 0.1921820366692307,
+          "sample_sd": 0.03267400265440497
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.5715887496858449,
+          "sample_sd": 0.07370025193057379
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.6877153652558752,
+        "sample_sd": 0.06554287209486911
+      },
+      "test_minus_dev_macro_f1": -0.02279843023242023,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5643104617484912,
+        0.7594863197100428
+      ]
+    },
+    {
+      "condition_id": "jev_v1/RL_DESC",
+      "display_name": "V1 · E0 설명 · 학습형 gate",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.6396963494577701,
+          "sample_sd": 0.05404639663916603
+        },
+        "sensitivity": {
+          "mean": 0.45714285714285713,
+          "sample_sd": 0.039123039821797594
+        },
+        "specificity": {
+          "mean": 0.8125,
+          "sample_sd": 0.07654655446197431
+        },
+        "average_precision": {
+          "mean": 0.577927011037786,
+          "sample_sd": 0.061000784361128976
+        },
+        "positive_f1": {
+          "mean": 0.48801139601139604,
+          "sample_sd": 0.060629185094662245
+        },
+        "accuracy": {
+          "mean": 0.7043478260869566,
+          "sample_sd": 0.0587358960265491
+        },
+        "auroc": {
+          "mean": 0.7080357142857143,
+          "sample_sd": 0.02256562849303595
+        },
+        "macro_precision": {
+          "mean": 0.6513520956168015,
+          "sample_sd": 0.06289050973245805
+        },
+        "macro_recall": {
+          "mean": 0.6348214285714285,
+          "sample_sd": 0.04904622845347238
+        },
+        "weighted_f1": {
+          "mean": 0.6990513312411338,
+          "sample_sd": 0.05197004604067456
+        },
+        "weighted_precision": {
+          "mean": 0.6988513802196666,
+          "sample_sd": 0.04796473893117071
+        },
+        "weighted_recall": {
+          "mean": 0.7043478260869566,
+          "sample_sd": 0.0587358960265491
+        },
+        "gmean": {
+          "mean": 0.6088189390709864,
+          "sample_sd": 0.0455648987695999
+        },
+        "brier_score": {
+          "mean": 0.19648275171415847,
+          "sample_sd": 0.01956228892181927
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.5865136954456805,
+          "sample_sd": 0.03509670340697673
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.6741276534973084,
+        "sample_sd": 0.09395778598950487
+      },
+      "test_minus_dev_macro_f1": -0.03443130403953831,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5241956666881181,
+        0.7423602008495253
+      ]
+    },
+    {
+      "condition_id": "jev_v1/RJ_DESC",
+      "display_name": "V1 · E0 설명 · Jev Q0",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.6574458719496824,
+          "sample_sd": 0.026906328814132238
+        },
+        "sensitivity": {
+          "mean": 0.5571428571428572,
+          "sample_sd": 0.09313146293146644
+        },
+        "specificity": {
+          "mean": 0.76875,
+          "sample_sd": 0.10029254084925758
+        },
+        "average_precision": {
+          "mean": 0.5993446953180861,
+          "sample_sd": 0.08316408053361103
+        },
+        "positive_f1": {
+          "mean": 0.5339076246334311,
+          "sample_sd": 0.0252487229634097
+        },
+        "accuracy": {
+          "mean": 0.7043478260869566,
+          "sample_sd": 0.04507922033332115
+        },
+        "auroc": {
+          "mean": 0.715625,
+          "sample_sd": 0.037370898092428745
+        },
+        "macro_precision": {
+          "mean": 0.6694342964550208,
+          "sample_sd": 0.05703897805935319
+        },
+        "macro_recall": {
+          "mean": 0.6629464285714286,
+          "sample_sd": 0.019650465247387287
+        },
+        "weighted_f1": {
+          "mean": 0.7057869252473459,
+          "sample_sd": 0.032855220147602844
+        },
+        "weighted_precision": {
+          "mean": 0.7205307427862558,
+          "sample_sd": 0.0339663027580652
+        },
+        "weighted_recall": {
+          "mean": 0.7043478260869566,
+          "sample_sd": 0.04507922033332115
+        },
+        "gmean": {
+          "mean": 0.6488569612420412,
+          "sample_sd": 0.0227270564612868
+        },
+        "brier_score": {
+          "mean": 0.20646875234264558,
+          "sample_sd": 0.024028120818372467
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.6060755686912324,
+          "sample_sd": 0.06309497982892064
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.7158456949895249,
+        "sample_sd": 0.06684064555953872
+      },
+      "test_minus_dev_macro_f1": -0.05839982303984248,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.549689057434877,
+        0.7545248226101791
+      ]
+    },
+    {
+      "condition_id": "jev_v1/HJ_DESC",
+      "display_name": "V1 · cross-modal attention 유지 · Jev Q0",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.637989508491705,
+          "sample_sd": 0.05776765259705463
+        },
+        "sensitivity": {
+          "mean": 0.5285714285714286,
+          "sample_sd": 0.09583148474999101
+        },
+        "specificity": {
+          "mean": 0.75625,
+          "sample_sd": 0.11353688827865593
+        },
+        "average_precision": {
+          "mean": 0.5883007360801716,
+          "sample_sd": 0.05411399469424361
+        },
+        "positive_f1": {
+          "mean": 0.5084770152060036,
+          "sample_sd": 0.06559902512355782
+        },
+        "accuracy": {
+          "mean": 0.6869565217391305,
+          "sample_sd": 0.06805424279347187
+        },
+        "auroc": {
+          "mean": 0.6816964285714285,
+          "sample_sd": 0.036254288099647515
+        },
+        "macro_precision": {
+          "mean": 0.6482475084936885,
+          "sample_sd": 0.06956270725271971
+        },
+        "macro_recall": {
+          "mean": 0.6424107142857143,
+          "sample_sd": 0.05115455896654005
+        },
+        "weighted_f1": {
+          "mean": 0.6886683102121969,
+          "sample_sd": 0.058163570132766
+        },
+        "weighted_precision": {
+          "mean": 0.7021014446636356,
+          "sample_sd": 0.05072713222017903
+        },
+        "weighted_recall": {
+          "mean": 0.6869565217391305,
+          "sample_sd": 0.06805424279347187
+        },
+        "gmean": {
+          "mean": 0.6268955886336731,
+          "sample_sd": 0.05112737361147864
+        },
+        "brier_score": {
+          "mean": 0.21222680460215293,
+          "sample_sd": 0.026752126374119608
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.630880542699716,
+          "sample_sd": 0.07284943809424252
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.6747853950995897,
+        "sample_sd": 0.035703391850695904
+      },
+      "test_minus_dev_macro_f1": -0.03679588660788469,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5376038031620795,
+        0.7311730716668975
+      ]
+    },
+    {
+      "condition_id": "jev_v1/RJ_NUM",
+      "display_name": "V1 · 수치 직렬화 · Jev Q0",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.6436980613856882,
+          "sample_sd": 0.06940445434918474
+        },
+        "sensitivity": {
+          "mean": 0.5285714285714286,
+          "sample_sd": 0.03912303982179756
+        },
+        "specificity": {
+          "mean": 0.7625,
+          "sample_sd": 0.10269797953221865
+        },
+        "average_precision": {
+          "mean": 0.5848071238836815,
+          "sample_sd": 0.08626901801311586
+        },
+        "positive_f1": {
+          "mean": 0.5154603191114348,
+          "sample_sd": 0.07002801143465522
+        },
+        "accuracy": {
+          "mean": 0.691304347826087,
+          "sample_sd": 0.0774718681791542
+        },
+        "auroc": {
+          "mean": 0.7053571428571428,
+          "sample_sd": 0.05008661980427874
+        },
+        "macro_precision": {
+          "mean": 0.6472431806018144,
+          "sample_sd": 0.06929517108154364
+        },
+        "macro_recall": {
+          "mean": 0.6455357142857143,
+          "sample_sd": 0.06254781334372635
+        },
+        "weighted_f1": {
+          "mean": 0.6938780474930047,
+          "sample_sd": 0.0695933666114292
+        },
+        "weighted_precision": {
+          "mean": 0.7010473683289458,
+          "sample_sd": 0.055330525534145504
+        },
+        "weighted_recall": {
+          "mean": 0.691304347826087,
+          "sample_sd": 0.0774718681791542
+        },
+        "gmean": {
+          "mean": 0.6338544072174365,
+          "sample_sd": 0.05801805931472928
+        },
+        "brier_score": {
+          "mean": 0.20910943016652403,
+          "sample_sd": 0.031952626567259786
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.6201750512644548,
+          "sample_sd": 0.07475474148964945
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.6940732950020219,
+        "sample_sd": 0.04494598519983181
+      },
+      "test_minus_dev_macro_f1": -0.05037523361633367,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5231132074678416,
+        0.7543260752127753
+      ]
+    },
+    {
+      "condition_id": "jev_v2/P_QUERY_UNIFORM",
+      "display_name": "V2 위치 · attention 행 · 균등",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.664916935023455,
+          "sample_sd": 0.09051203824287743
+        },
+        "sensitivity": {
+          "mean": 0.5428571428571428,
+          "sample_sd": 0.1083267920578793
+        },
+        "specificity": {
+          "mean": 0.7875,
+          "sample_sd": 0.0894863816454772
+        },
+        "average_precision": {
+          "mean": 0.6195499227641045,
+          "sample_sd": 0.09814674136721858
+        },
+        "positive_f1": {
+          "mean": 0.538752688172043,
+          "sample_sd": 0.11469095645743212
+        },
+        "accuracy": {
+          "mean": 0.7130434782608696,
+          "sample_sd": 0.08613744676590847
+        },
+        "auroc": {
+          "mean": 0.7441964285714285,
+          "sample_sd": 0.07173483449198051
+        },
+        "macro_precision": {
+          "mean": 0.6687089930015894,
+          "sample_sd": 0.0953902065592903
+        },
+        "macro_recall": {
+          "mean": 0.6651785714285714,
+          "sample_sd": 0.08852916078148189
+        },
+        "weighted_f1": {
+          "mean": 0.714285553356616,
+          "sample_sd": 0.08144566343224637
+        },
+        "weighted_precision": {
+          "mean": 0.7186653369266475,
+          "sample_sd": 0.07812081535911788
+        },
+        "weighted_recall": {
+          "mean": 0.7130434782608696,
+          "sample_sd": 0.08613744676590847
+        },
+        "gmean": {
+          "mean": 0.652352950658778,
+          "sample_sd": 0.09068134393056725
+        },
+        "brier_score": {
+          "mean": 0.1921820366692307,
+          "sample_sd": 0.03267400265440497
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.5715887496858449,
+          "sample_sd": 0.07370025193057379
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.6877153652558752,
+        "sample_sd": 0.06554287209486911
+      },
+      "test_minus_dev_macro_f1": -0.02279843023242023,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5643104617484912,
+        0.7594863197100428
+      ]
+    },
+    {
+      "condition_id": "jev_v2/P_QUERY_GLOBAL_MEAN",
+      "display_name": "V2 위치 · attention 행 · train 전체 평균",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.6198622143409549,
+          "sample_sd": 0.07086950256014521
+        },
+        "sensitivity": {
+          "mean": 0.5285714285714286,
+          "sample_sd": 0.1083267920578793
+        },
+        "specificity": {
+          "mean": 0.725,
+          "sample_sd": 0.07460835241445826
+        },
+        "average_precision": {
+          "mean": 0.5736088142453981,
+          "sample_sd": 0.07939421126217339
+        },
+        "positive_f1": {
+          "mean": 0.4899985072398865,
+          "sample_sd": 0.09419496699178316
+        },
+        "accuracy": {
+          "mean": 0.6652173913043479,
+          "sample_sd": 0.06629543774772563
+        },
+        "auroc": {
+          "mean": 0.7107142857142857,
+          "sample_sd": 0.04041349968305952
+        },
+        "macro_precision": {
+          "mean": 0.6197267193521439,
+          "sample_sd": 0.06940502576902051
+        },
+        "macro_recall": {
+          "mean": 0.6267857142857143,
+          "sample_sd": 0.07106842801454934
+        },
+        "weighted_f1": {
+          "mean": 0.6706784475544163,
+          "sample_sd": 0.0633486211843242
+        },
+        "weighted_precision": {
+          "mean": 0.6819146510502531,
+          "sample_sd": 0.05950696137139092
+        },
+        "weighted_recall": {
+          "mean": 0.6652173913043479,
+          "sample_sd": 0.06629543774772563
+        },
+        "gmean": {
+          "mean": 0.616002273091461,
+          "sample_sd": 0.07839164134454243
+        },
+        "brier_score": {
+          "mean": 0.2064799744728425,
+          "sample_sd": 0.01654398927540316
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.6112853844885532,
+          "sample_sd": 0.04532266070360289
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.7116572904708282,
+        "sample_sd": 0.0875528571730228
+      },
+      "test_minus_dev_macro_f1": -0.09179507612987325,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5152926197805148,
+        0.7157634737603652
+      ]
+    },
+    {
+      "condition_id": "jev_v2/P_QUERY_LEARNED",
+      "display_name": "V2 위치 · attention 행 · E0 학습형 gate",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.6465012062924776,
+          "sample_sd": 0.06436528477505073
+        },
+        "sensitivity": {
+          "mean": 0.4714285714285714,
+          "sample_sd": 0.06388765649999399
+        },
+        "specificity": {
+          "mean": 0.8125,
+          "sample_sd": 0.07654655446197431
+        },
+        "average_precision": {
+          "mean": 0.5688943496521834,
+          "sample_sd": 0.043550550944242296
+        },
+        "positive_f1": {
+          "mean": 0.4990883190883191,
+          "sample_sd": 0.07926487104320097
+        },
+        "accuracy": {
+          "mean": 0.7086956521739131,
+          "sample_sd": 0.06448868249648401
+        },
+        "auroc": {
+          "mean": 0.7098214285714286,
+          "sample_sd": 0.024553571428571456
+        },
+        "macro_precision": {
+          "mean": 0.6567353398235751,
+          "sample_sd": 0.07070724572102384
+        },
+        "macro_recall": {
+          "mean": 0.6419642857142858,
+          "sample_sd": 0.06001102683538029
+        },
+        "weighted_f1": {
+          "mean": 0.7041845099810614,
+          "sample_sd": 0.05924965690821995
+        },
+        "weighted_precision": {
+          "mean": 0.7039695697879841,
+          "sample_sd": 0.05557513007894892
+        },
+        "weighted_recall": {
+          "mean": 0.7086956521739131,
+          "sample_sd": 0.06448868249648401
+        },
+        "gmean": {
+          "mean": 0.6179527297550663,
+          "sample_sd": 0.06078499362188896
+        },
+        "brier_score": {
+          "mean": 0.197689912787645,
+          "sample_sd": 0.017970522752438992
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.588214075478556,
+          "sample_sd": 0.03477852980526612
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.7107803353518414,
+        "sample_sd": 0.11125061817388618
+      },
+      "test_minus_dev_macro_f1": -0.06427912905936373,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5267222116624023,
+        0.7496881244430782
+      ]
+    },
+    {
+      "condition_id": "jev_v2/P_QUERY_JEV",
+      "display_name": "V2 위치 · attention 행 · E0 Jev Q0",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.6869103852115636,
+          "sample_sd": 0.06977413912458158
+        },
+        "sensitivity": {
+          "mean": 0.5571428571428572,
+          "sample_sd": 0.059761430466719695
+        },
+        "specificity": {
+          "mean": 0.8125,
+          "sample_sd": 0.07654655446197431
+        },
+        "average_precision": {
+          "mean": 0.6064568246236243,
+          "sample_sd": 0.0922018824600757
+        },
+        "positive_f1": {
+          "mean": 0.5650114942528736,
+          "sample_sd": 0.08664843248530307
+        },
+        "accuracy": {
+          "mean": 0.7347826086956522,
+          "sample_sd": 0.06770613696694538
+        },
+        "auroc": {
+          "mean": 0.7303571428571428,
+          "sample_sd": 0.038318813567414726
+        },
+        "macro_precision": {
+          "mean": 0.6921838309539923,
+          "sample_sd": 0.07864723458530658
+        },
+        "macro_recall": {
+          "mean": 0.6848214285714286,
+          "sample_sd": 0.06349651987088965
+        },
+        "weighted_f1": {
+          "mean": 0.7346099512388771,
+          "sample_sd": 0.06332261000748175
+        },
+        "weighted_precision": {
+          "mean": 0.7368320797949129,
+          "sample_sd": 0.060514794511797775
+        },
+        "weighted_recall": {
+          "mean": 0.7347826086956522,
+          "sample_sd": 0.06770613696694538
+        },
+        "gmean": {
+          "mean": 0.672450992464815,
+          "sample_sd": 0.06291666701109574
+        },
+        "brier_score": {
+          "mean": 0.199080352065627,
+          "sample_sd": 0.03465841075559103
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.591827039767115,
+          "sample_sd": 0.08136192984366292
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.7329522781729344,
+        "sample_sd": 0.10725908939175341
+      },
+      "test_minus_dev_macro_f1": -0.046041892961370845,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5718635869036524,
+        0.7908603103134099
+      ]
+    },
+    {
+      "condition_id": "jev_v2/P_FINAL_UNIFORM",
+      "display_name": "V2 위치 · 최종 표현 · 균등",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.664916935023455,
+          "sample_sd": 0.09051203824287743
+        },
+        "sensitivity": {
+          "mean": 0.5428571428571428,
+          "sample_sd": 0.1083267920578793
+        },
+        "specificity": {
+          "mean": 0.7875,
+          "sample_sd": 0.0894863816454772
+        },
+        "average_precision": {
+          "mean": 0.6195499227641045,
+          "sample_sd": 0.09814674136721858
+        },
+        "positive_f1": {
+          "mean": 0.538752688172043,
+          "sample_sd": 0.11469095645743212
+        },
+        "accuracy": {
+          "mean": 0.7130434782608696,
+          "sample_sd": 0.08613744676590847
+        },
+        "auroc": {
+          "mean": 0.7441964285714285,
+          "sample_sd": 0.07173483449198051
+        },
+        "macro_precision": {
+          "mean": 0.6687089930015894,
+          "sample_sd": 0.0953902065592903
+        },
+        "macro_recall": {
+          "mean": 0.6651785714285714,
+          "sample_sd": 0.08852916078148189
+        },
+        "weighted_f1": {
+          "mean": 0.714285553356616,
+          "sample_sd": 0.08144566343224637
+        },
+        "weighted_precision": {
+          "mean": 0.7186653369266475,
+          "sample_sd": 0.07812081535911788
+        },
+        "weighted_recall": {
+          "mean": 0.7130434782608696,
+          "sample_sd": 0.08613744676590847
+        },
+        "gmean": {
+          "mean": 0.652352950658778,
+          "sample_sd": 0.09068134393056725
+        },
+        "brier_score": {
+          "mean": 0.19218203888047286,
+          "sample_sd": 0.032674005451013795
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.5715887578223656,
+          "sample_sd": 0.07370025879802085
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.6877153652558752,
+        "sample_sd": 0.06554287209486911
+      },
+      "test_minus_dev_macro_f1": -0.02279843023242023,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5643104617484912,
+        0.7594863197100428
+      ]
+    },
+    {
+      "condition_id": "jev_v2/P_FINAL_GLOBAL_MEAN",
+      "display_name": "V2 위치 · 최종 표현 · train 전체 평균",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.6619249394330761,
+          "sample_sd": 0.07374584611355035
+        },
+        "sensitivity": {
+          "mean": 0.5714285714285714,
+          "sample_sd": 0.08748177652797065
+        },
+        "specificity": {
+          "mean": 0.7625,
+          "sample_sd": 0.10734727523323542
+        },
+        "average_precision": {
+          "mean": 0.6156919940423423,
+          "sample_sd": 0.0841829217557429
+        },
+        "positive_f1": {
+          "mean": 0.5444543359865941,
+          "sample_sd": 0.0827241862157452
+        },
+        "accuracy": {
+          "mean": 0.7043478260869566,
+          "sample_sd": 0.07928079360352377
+        },
+        "auroc": {
+          "mean": 0.71875,
+          "sample_sd": 0.05970721372810383
+        },
+        "macro_precision": {
+          "mean": 0.6677507684864629,
+          "sample_sd": 0.07975695210425639
+        },
+        "macro_recall": {
+          "mean": 0.6669642857142857,
+          "sample_sd": 0.06923961785800418
+        },
+        "weighted_f1": {
+          "mean": 0.7078916973034386,
+          "sample_sd": 0.07129613556308882
+        },
+        "weighted_precision": {
+          "mean": 0.7201189085539789,
+          "sample_sd": 0.06251784538078851
+        },
+        "weighted_recall": {
+          "mean": 0.7043478260869566,
+          "sample_sd": 0.07928079360352377
+        },
+        "gmean": {
+          "mean": 0.657348604632066,
+          "sample_sd": 0.06714813570160916
+        },
+        "brier_score": {
+          "mean": 0.19879819873481472,
+          "sample_sd": 0.033595985301421126
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.5928339288943536,
+          "sample_sd": 0.0760738087476168
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.7049133928232802,
+        "sample_sd": 0.037549430398987116
+      },
+      "test_minus_dev_macro_f1": -0.042988453390204184,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5472524297830019,
+        0.7640870782861665
+      ]
+    },
+    {
+      "condition_id": "jev_v2/P_FINAL_LEARNED",
+      "display_name": "V2 위치 · 최종 표현 · E0 학습형 gate",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.6296967343249464,
+          "sample_sd": 0.04969392628078702
+        },
+        "sensitivity": {
+          "mean": 0.5428571428571428,
+          "sample_sd": 0.08144110179279558
+        },
+        "specificity": {
+          "mean": 0.73125,
+          "sample_sd": 0.07194290270763337
+        },
+        "average_precision": {
+          "mean": 0.6650157665823694,
+          "sample_sd": 0.0625701153680733
+        },
+        "positive_f1": {
+          "mean": 0.5033573833573833,
+          "sample_sd": 0.0629439295170278
+        },
+        "accuracy": {
+          "mean": 0.6739130434782609,
+          "sample_sd": 0.05098277999808072
+        },
+        "auroc": {
+          "mean": 0.7433035714285714,
+          "sample_sd": 0.04617893050352054
+        },
+        "macro_precision": {
+          "mean": 0.6298405906958539,
+          "sample_sd": 0.04806588902270646
+        },
+        "macro_recall": {
+          "mean": 0.6370535714285714,
+          "sample_sd": 0.04835565418947236
+        },
+        "weighted_f1": {
+          "mean": 0.6791338716600799,
+          "sample_sd": 0.04681954887076078
+        },
+        "weighted_precision": {
+          "mean": 0.6906934820836422,
+          "sample_sd": 0.04026499677412405
+        },
+        "weighted_recall": {
+          "mean": 0.6739130434782609,
+          "sample_sd": 0.05098277999808072
+        },
+        "gmean": {
+          "mean": 0.6275504813993658,
+          "sample_sd": 0.05199202045226609
+        },
+        "brier_score": {
+          "mean": 0.19450244469553543,
+          "sample_sd": 0.027091192105024454
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.5806169662708166,
+          "sample_sd": 0.07891903017920424
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.7237410084225958,
+        "sample_sd": 0.051331559892893654
+      },
+      "test_minus_dev_macro_f1": -0.09404427409764937,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5111378372102787,
+        0.7366671573444881
+      ]
+    },
+    {
+      "condition_id": "jev_v2/P_FINAL_JEV",
+      "display_name": "V2 위치 · 최종 표현 · E0 Jev Q0",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.6549241435448332,
+          "sample_sd": 0.034862374302273014
+        },
+        "sensitivity": {
+          "mean": 0.5,
+          "sample_sd": 0.07142857142857142
+        },
+        "specificity": {
+          "mean": 0.80625,
+          "sample_sd": 0.0894863816454772
+        },
+        "average_precision": {
+          "mean": 0.6174768381335289,
+          "sample_sd": 0.04071101548807061
+        },
+        "positive_f1": {
+          "mean": 0.5154471326885119,
+          "sample_sd": 0.03664238691274986
+        },
+        "accuracy": {
+          "mean": 0.7130434782608696,
+          "sample_sd": 0.04712931171451914
+        },
+        "auroc": {
+          "mean": 0.7129464285714285,
+          "sample_sd": 0.05787667081160333
+        },
+        "macro_precision": {
+          "mean": 0.6700463569299083,
+          "sample_sd": 0.060057602224043785
+        },
+        "macro_recall": {
+          "mean": 0.653125,
+          "sample_sd": 0.027682171424870526
+        },
+        "weighted_f1": {
+          "mean": 0.709502104314698,
+          "sample_sd": 0.03736484730673955
+        },
+        "weighted_precision": {
+          "mean": 0.7157501153272303,
+          "sample_sd": 0.03882034850643102
+        },
+        "weighted_recall": {
+          "mean": 0.7130434782608696,
+          "sample_sd": 0.04712931171451914
+        },
+        "gmean": {
+          "mean": 0.6312552499813274,
+          "sample_sd": 0.02792741100054222
+        },
+        "brier_score": {
+          "mean": 0.19369231796858083,
+          "sample_sd": 0.023853541259214617
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.5799890450610916,
+          "sample_sd": 0.058022674762426105
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.7401562309545215,
+        "sample_sd": 0.0342090601208191
+      },
+      "test_minus_dev_macro_f1": -0.08523208740968835,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5316299831653695,
+        0.7669023865360687
+      ]
+    },
+    {
+      "condition_id": "jev_v2/S_EA_LEARNED",
+      "display_name": "V2 직렬화 · EA · 학습형 gate",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.6639923941773219,
+          "sample_sd": 0.0342856281625887
+        },
+        "sensitivity": {
+          "mean": 0.5428571428571428,
+          "sample_sd": 0.03912303982179756
+        },
+        "specificity": {
+          "mean": 0.7875,
+          "sample_sd": 0.046351240544347895
+        },
+        "average_precision": {
+          "mean": 0.6529700494758285,
+          "sample_sd": 0.05411017492300115
+        },
+        "positive_f1": {
+          "mean": 0.5360010104837691,
+          "sample_sd": 0.04050571249349015
+        },
+        "accuracy": {
+          "mean": 0.7130434782608696,
+          "sample_sd": 0.03572103635903255
+        },
+        "auroc": {
+          "mean": 0.7379464285714286,
+          "sample_sd": 0.03663027361559102
+        },
+        "macro_precision": {
+          "mean": 0.6645116110960513,
+          "sample_sd": 0.036383919873307254
+        },
+        "macro_recall": {
+          "mean": 0.6651785714285714,
+          "sample_sd": 0.032114943236469094
+        },
+        "weighted_f1": {
+          "mean": 0.7140759791008859,
+          "sample_sd": 0.032346661552647725
+        },
+        "weighted_precision": {
+          "mean": 0.7164478315870527,
+          "sample_sd": 0.028671257601933977
+        },
+        "weighted_recall": {
+          "mean": 0.7130434782608696,
+          "sample_sd": 0.03572103635903255
+        },
+        "gmean": {
+          "mean": 0.6533378693367575,
+          "sample_sd": 0.032175299514482954
+        },
+        "brier_score": {
+          "mean": 0.18999181239794372,
+          "sample_sd": 0.01824152752100876
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.5800927270754583,
+          "sample_sd": 0.052179460799036036
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.7176700787135569,
+        "sample_sd": 0.03044251960008451
+      },
+      "test_minus_dev_macro_f1": -0.053677684536235004,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5529406254038044,
+        0.7668637251867354
+      ]
+    },
+    {
+      "condition_id": "jev_v2/S_EA_JEV",
+      "display_name": "V2 직렬화 · EA · Jev Q0",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.6552172060580504,
+          "sample_sd": 0.04117878405817375
+        },
+        "sensitivity": {
+          "mean": 0.5142857142857142,
+          "sample_sd": 0.03194382824999698
+        },
+        "specificity": {
+          "mean": 0.79375,
+          "sample_sd": 0.07194290270763336
+        },
+        "average_precision": {
+          "mean": 0.617226826340603,
+          "sample_sd": 0.0573832556827524
+        },
+        "positive_f1": {
+          "mean": 0.5203703703703704,
+          "sample_sd": 0.04311276565489933
+        },
+        "accuracy": {
+          "mean": 0.7086956521739131,
+          "sample_sd": 0.047628048478710105
+        },
+        "auroc": {
+          "mean": 0.7294642857142857,
+          "sample_sd": 0.04372379864103807
+        },
+        "macro_precision": {
+          "mean": 0.6617312548562548,
+          "sample_sd": 0.055750584458370084
+        },
+        "macro_recall": {
+          "mean": 0.6540178571428571,
+          "sample_sd": 0.034035604200841306
+        },
+        "weighted_f1": {
+          "mean": 0.7079833591532296,
+          "sample_sd": 0.040872009101753266
+        },
+        "weighted_precision": {
+          "mean": 0.7112464950508429,
+          "sample_sd": 0.039116940858090116
+        },
+        "weighted_recall": {
+          "mean": 0.7086956521739131,
+          "sample_sd": 0.047628048478710105
+        },
+        "gmean": {
+          "mean": 0.6379311302425956,
+          "sample_sd": 0.028132694096242236
+        },
+        "brier_score": {
+          "mean": 0.18977898495425094,
+          "sample_sd": 0.021224330748932468
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.5762816297244099,
+          "sample_sd": 0.05438306380183645
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.6674109516214779,
+        "sample_sd": 0.04167887249181853
+      },
+      "test_minus_dev_macro_f1": -0.01219374556342745,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5326879646197823,
+        0.763998022553311
+      ]
+    },
+    {
+      "condition_id": "jev_v2/S_EV_LEARNED",
+      "display_name": "V2 직렬화 · EV · 학습형 gate",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.6644113488065101,
+          "sample_sd": 0.04508222684884525
+        },
+        "sensitivity": {
+          "mean": 0.5285714285714286,
+          "sample_sd": 0.0814411017927956
+        },
+        "specificity": {
+          "mean": 0.8,
+          "sample_sd": 0.035630482034348064
+        },
+        "average_precision": {
+          "mean": 0.6330442520548081,
+          "sample_sd": 0.056001153471183764
+        },
+        "positive_f1": {
+          "mean": 0.5313960113960113,
+          "sample_sd": 0.06537920052224139
+        },
+        "accuracy": {
+          "mean": 0.717391304347826,
+          "sample_sd": 0.03765327842541035
+        },
+        "auroc": {
+          "mean": 0.7455357142857143,
+          "sample_sd": 0.03623366759095518
+        },
+        "macro_precision": {
+          "mean": 0.6662124640065816,
+          "sample_sd": 0.04500591503564373
+        },
+        "macro_recall": {
+          "mean": 0.6642857142857143,
+          "sample_sd": 0.04689094116692911
+        },
+        "weighted_f1": {
+          "mean": 0.7164608286627921,
+          "sample_sd": 0.037629700593964664
+        },
+        "weighted_precision": {
+          "mean": 0.7168290469121671,
+          "sample_sd": 0.038842818642354976
+        },
+        "weighted_recall": {
+          "mean": 0.717391304347826,
+          "sample_sd": 0.03765327842541035
+        },
+        "gmean": {
+          "mean": 0.6487823464625632,
+          "sample_sd": 0.05356949496700937
+        },
+        "brier_score": {
+          "mean": 0.18343889202183358,
+          "sample_sd": 0.011864746008062928
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.5524777191059658,
+          "sample_sd": 0.024568010114383722
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.6992915777691484,
+        "sample_sd": 0.058671817572358155
+      },
+      "test_minus_dev_macro_f1": -0.034880228962638316,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5429745608311914,
+        0.7733247040270779
+      ]
+    },
+    {
+      "condition_id": "jev_v2/S_EV_JEV",
+      "display_name": "V2 직렬화 · EV · Jev Q0",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.643089439105303,
+          "sample_sd": 0.03523072571600765
+        },
+        "sensitivity": {
+          "mean": 0.5142857142857142,
+          "sample_sd": 0.059761430466719674
+        },
+        "specificity": {
+          "mean": 0.775,
+          "sample_sd": 0.05590169943749474
+        },
+        "average_precision": {
+          "mean": 0.562247613375366,
+          "sample_sd": 0.05006557388254262
+        },
+        "positive_f1": {
+          "mean": 0.507012235817575,
+          "sample_sd": 0.044289464796512606
+        },
+        "accuracy": {
+          "mean": 0.6956521739130435,
+          "sample_sd": 0.03765327842541035
+        },
+        "auroc": {
+          "mean": 0.6986607142857143,
+          "sample_sd": 0.032881517550571934
+        },
+        "macro_precision": {
+          "mean": 0.644808840489376,
+          "sample_sd": 0.03541121730685217
+        },
+        "macro_recall": {
+          "mean": 0.6446428571428572,
+          "sample_sd": 0.03423265984407287
+        },
+        "weighted_f1": {
+          "mean": 0.6963370403918052,
+          "sample_sd": 0.03351228804807874
+        },
+        "weighted_precision": {
+          "mean": 0.6996038366632007,
+          "sample_sd": 0.028798307392906595
+        },
+        "weighted_recall": {
+          "mean": 0.6956521739130435,
+          "sample_sd": 0.03765327842541035
+        },
+        "gmean": {
+          "mean": 0.6297891947686011,
+          "sample_sd": 0.03764019287235014
+        },
+        "brier_score": {
+          "mean": 0.20429480802228278,
+          "sample_sd": 0.018560170294967097
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.5999727209375082,
+          "sample_sd": 0.04195348267263788
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.6964996547920911,
+        "sample_sd": 0.09203692435213996
+      },
+      "test_minus_dev_macro_f1": -0.053410215686788054,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5184665506815987,
+        0.7569036169197975
+      ]
+    },
+    {
+      "condition_id": "jev_v2/S_EAV_LEARNED",
+      "display_name": "V2 직렬화 · EAV · 학습형 gate",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.671065948622943,
+          "sample_sd": 0.048015907471462047
+        },
+        "sensitivity": {
+          "mean": 0.5428571428571428,
+          "sample_sd": 0.08144110179279558
+        },
+        "specificity": {
+          "mean": 0.8,
+          "sample_sd": 0.056768444139327974
+        },
+        "average_precision": {
+          "mean": 0.6293149794969121,
+          "sample_sd": 0.10911633754414454
+        },
+        "positive_f1": {
+          "mean": 0.5427066640770757,
+          "sample_sd": 0.06583153066850693
+        },
+        "accuracy": {
+          "mean": 0.7217391304347827,
+          "sample_sd": 0.04455195985199827
+        },
+        "auroc": {
+          "mean": 0.7392857142857143,
+          "sample_sd": 0.06252789556041596
+        },
+        "macro_precision": {
+          "mean": 0.6745284416340492,
+          "sample_sd": 0.052427720000428286
+        },
+        "macro_recall": {
+          "mean": 0.6714285714285714,
+          "sample_sd": 0.047335114260893416
+        },
+        "weighted_f1": {
+          "mean": 0.7212934947495867,
+          "sample_sd": 0.042102289873818685
+        },
+        "weighted_precision": {
+          "mean": 0.72379971874972,
+          "sample_sd": 0.04202399646080303
+        },
+        "weighted_recall": {
+          "mean": 0.7217391304347827,
+          "sample_sd": 0.04455195985199827
+        },
+        "gmean": {
+          "mean": 0.6570535583439754,
+          "sample_sd": 0.0525498917231477
+        },
+        "brier_score": {
+          "mean": 0.18744884511898036,
+          "sample_sd": 0.024618084528036033
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.5681343859531001,
+          "sample_sd": 0.07381882287125778
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.6917072841511144,
+        "sample_sd": 0.03633460203038939
+      },
+      "test_minus_dev_macro_f1": -0.02064133552817138,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.56097152494757,
+        0.7700196369505725
+      ]
+    },
+    {
+      "condition_id": "jev_v2/S_EAV_JEV",
+      "display_name": "V2 직렬화 · EAV · Jev Q0",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.6928158635960591,
+          "sample_sd": 0.05832192724445796
+        },
+        "sensitivity": {
+          "mean": 0.6,
+          "sample_sd": 0.0814411017927956
+        },
+        "specificity": {
+          "mean": 0.79375,
+          "sample_sd": 0.08149003006503311
+        },
+        "average_precision": {
+          "mean": 0.6055824226130899,
+          "sample_sd": 0.06541056225319133
+        },
+        "positive_f1": {
+          "mean": 0.5807842098164678,
+          "sample_sd": 0.06915881587024891
+        },
+        "accuracy": {
+          "mean": 0.7347826086956522,
+          "sample_sd": 0.06032363880657221
+        },
+        "auroc": {
+          "mean": 0.7263392857142857,
+          "sample_sd": 0.03372678481608663
+        },
+        "macro_precision": {
+          "mean": 0.6946759225807346,
+          "sample_sd": 0.05677189427392347
+        },
+        "macro_recall": {
+          "mean": 0.696875,
+          "sample_sd": 0.05563366992740851
+        },
+        "weighted_f1": {
+          "mean": 0.7366543368141599,
+          "sample_sd": 0.055454109671432085
+        },
+        "weighted_precision": {
+          "mean": 0.7433946126736728,
+          "sample_sd": 0.04647778728877815
+        },
+        "weighted_recall": {
+          "mean": 0.7347826086956522,
+          "sample_sd": 0.06032363880657221
+        },
+        "gmean": {
+          "mean": 0.6879519647488015,
+          "sample_sd": 0.05717245120161616
+        },
+        "brier_score": {
+          "mean": 0.19197097902775576,
+          "sample_sd": 0.01870840790545657
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.5754965169455927,
+          "sample_sd": 0.04486850764728796
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.7207589799021867,
+        "sample_sd": 0.05672509915375278
+      },
+      "test_minus_dev_macro_f1": -0.02794311630612767,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5852163342302827,
+        0.79125567350915
+      ]
+    },
+    {
+      "condition_id": "jev_v2/S_EAV_GLOBAL_MEAN",
+      "display_name": "V2 직렬화 · EAV Q0 · train 전체 평균",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.680996660726019,
+          "sample_sd": 0.08211017036846069
+        },
+        "sensitivity": {
+          "mean": 0.6,
+          "sample_sd": 0.11952286093343939
+        },
+        "specificity": {
+          "mean": 0.775,
+          "sample_sd": 0.10222142021122578
+        },
+        "average_precision": {
+          "mean": 0.6300378003767116,
+          "sample_sd": 0.10518962593813436
+        },
+        "positive_f1": {
+          "mean": 0.5693398692810457,
+          "sample_sd": 0.10357866826042877
+        },
+        "accuracy": {
+          "mean": 0.7217391304347827,
+          "sample_sd": 0.08046415444922499
+        },
+        "auroc": {
+          "mean": 0.7258928571428571,
+          "sample_sd": 0.060892922601556765
+        },
+        "macro_precision": {
+          "mean": 0.6848554223554223,
+          "sample_sd": 0.08449791688609952
+        },
+        "macro_recall": {
+          "mean": 0.6875,
+          "sample_sd": 0.07934318119275101
+        },
+        "weighted_f1": {
+          "mean": 0.7246884486827478,
+          "sample_sd": 0.07551287014195376
+        },
+        "weighted_precision": {
+          "mean": 0.7361092771962338,
+          "sample_sd": 0.0687295309942666
+        },
+        "weighted_recall": {
+          "mean": 0.7217391304347827,
+          "sample_sd": 0.08046415444922499
+        },
+        "gmean": {
+          "mean": 0.6779223178280842,
+          "sample_sd": 0.08366527370397958
+        },
+        "brier_score": {
+          "mean": 0.19789314906614577,
+          "sample_sd": 0.03794074734310669
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.5887154699368142,
+          "sample_sd": 0.08978688510177722
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.7420864900974087,
+        "sample_sd": 0.09056198696988312
+      },
+      "test_minus_dev_macro_f1": -0.061089829371389626,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5684383712294225,
+        0.7826787458055139
+      ]
+    },
+    {
+      "condition_id": "jev_v2/S_EAV_SLOT_MEAN",
+      "display_name": "V2 직렬화 · EAV Q0 · train 질문별 평균",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.6442887696424001,
+          "sample_sd": 0.018298191154742027
+        },
+        "sensitivity": {
+          "mean": 0.5714285714285714,
+          "sample_sd": 0.10101525445522108
+        },
+        "specificity": {
+          "mean": 0.7375,
+          "sample_sd": 0.08443285053816435
+        },
+        "average_precision": {
+          "mean": 0.621500475523184,
+          "sample_sd": 0.037332404550370506
+        },
+        "positive_f1": {
+          "mean": 0.5241781874039938,
+          "sample_sd": 0.029792506936753782
+        },
+        "accuracy": {
+          "mean": 0.6869565217391305,
+          "sample_sd": 0.03296902366978933
+        },
+        "auroc": {
+          "mean": 0.7245535714285714,
+          "sample_sd": 0.01930513242003539
+        },
+        "macro_precision": {
+          "mean": 0.6487818667696964,
+          "sample_sd": 0.02792616837194539
+        },
+        "macro_recall": {
+          "mean": 0.6544642857142857,
+          "sample_sd": 0.020663905019702025
+        },
+        "weighted_f1": {
+          "mean": 0.6912885626922112,
+          "sample_sd": 0.02338577092036722
+        },
+        "weighted_precision": {
+          "mean": 0.707687741563392,
+          "sample_sd": 0.019700693764565163
+        },
+        "weighted_recall": {
+          "mean": 0.6869565217391305,
+          "sample_sd": 0.03296902366978933
+        },
+        "gmean": {
+          "mean": 0.6438664836549787,
+          "sample_sd": 0.027715578975199273
+        },
+        "brier_score": {
+          "mean": 0.21148280388152518,
+          "sample_sd": 0.022726294542124985
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.6177596465445617,
+          "sample_sd": 0.06037384670428362
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.7218873766742271,
+        "sample_sd": 0.05360121332914314
+      },
+      "test_minus_dev_macro_f1": -0.07759860703182697,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5348735058471252,
+        0.7465754444142485
+      ]
+    },
+    {
+      "condition_id": "jev_v2/J_EAV_Q1",
+      "display_name": "V2 판단 · EAV · Jev Q1",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.663125098926316,
+          "sample_sd": 0.06218519414615728
+        },
+        "sensitivity": {
+          "mean": 0.5,
+          "sample_sd": 0.08748177652797068
+        },
+        "specificity": {
+          "mean": 0.81875,
+          "sample_sd": 0.060110575192722955
+        },
+        "average_precision": {
+          "mean": 0.5998569679500467,
+          "sample_sd": 0.07775116652083415
+        },
+        "positive_f1": {
+          "mean": 0.5231000799966317,
+          "sample_sd": 0.08442469920151927
+        },
+        "accuracy": {
+          "mean": 0.7217391304347827,
+          "sample_sd": 0.056270343937151246
+        },
+        "auroc": {
+          "mean": 0.7183035714285714,
+          "sample_sd": 0.029035022395551967
+        },
+        "macro_precision": {
+          "mean": 0.6719401861052715,
+          "sample_sd": 0.0703349520043414
+        },
+        "macro_recall": {
+          "mean": 0.659375,
+          "sample_sd": 0.060445340515634605
+        },
+        "weighted_f1": {
+          "mean": 0.7179174976379316,
+          "sample_sd": 0.053984839681102216
+        },
+        "weighted_precision": {
+          "mean": 0.7178212240509081,
+          "sample_sd": 0.05570180138797896
+        },
+        "weighted_recall": {
+          "mean": 0.7217391304347827,
+          "sample_sd": 0.056270343937151246
+        },
+        "gmean": {
+          "mean": 0.6381934018692802,
+          "sample_sd": 0.06541662178683165
+        },
+        "brier_score": {
+          "mean": 0.19544037408708834,
+          "sample_sd": 0.0195241610678205
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.5824572058972443,
+          "sample_sd": 0.05158070740226973
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.681780993317439,
+        "sample_sd": 0.0778736902153361
+      },
+      "test_minus_dev_macro_f1": -0.01865589439112303,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5466643109900543,
+        0.7679359442802219
+      ]
+    },
+    {
+      "condition_id": "jev_v2/J_EAV_Q2",
+      "display_name": "V2 판단 · EAV · Jev Q2",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.6548401165364929,
+          "sample_sd": 0.05006653501967257
+        },
+        "sensitivity": {
+          "mean": 0.5571428571428572,
+          "sample_sd": 0.07824607964359517
+        },
+        "specificity": {
+          "mean": 0.7625,
+          "sample_sd": 0.056768444139327974
+        },
+        "average_precision": {
+          "mean": 0.609490554627953,
+          "sample_sd": 0.0706220792872329
+        },
+        "positive_f1": {
+          "mean": 0.5307657859381997,
+          "sample_sd": 0.06641638516011147
+        },
+        "accuracy": {
+          "mean": 0.7,
+          "sample_sd": 0.0471293117145191
+        },
+        "auroc": {
+          "mean": 0.7370535714285714,
+          "sample_sd": 0.04065319861213826
+        },
+        "macro_precision": {
+          "mean": 0.6538076598305801,
+          "sample_sd": 0.0503100079262493
+        },
+        "macro_recall": {
+          "mean": 0.6598214285714286,
+          "sample_sd": 0.04947608968234152
+        },
+        "weighted_f1": {
+          "mean": 0.7033909415532164,
+          "sample_sd": 0.04474789348318081
+        },
+        "weighted_precision": {
+          "mean": 0.7100900294994928,
+          "sample_sd": 0.042067695413636245
+        },
+        "weighted_recall": {
+          "mean": 0.7,
+          "sample_sd": 0.0471293117145191
+        },
+        "gmean": {
+          "mean": 0.650147398053242,
+          "sample_sd": 0.05371639419906398
+        },
+        "brier_score": {
+          "mean": 0.1949564773214036,
+          "sample_sd": 0.017649115712974877
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.5686840464976364,
+          "sample_sd": 0.0384824775062046
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.734125474529187,
+        "sample_sd": 0.06511250359246351
+      },
+      "test_minus_dev_macro_f1": -0.0792853579926941,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5380099206194293,
+        0.7607685976198182
+      ]
+    },
+    {
+      "condition_id": "jev_v2/J_EAV_Q2_GLOBAL_MEAN",
+      "display_name": "V2 판단 · EAV Q2 · train 전체 평균",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.6792748689157422,
+          "sample_sd": 0.02770923100293977
+        },
+        "sensitivity": {
+          "mean": 0.5285714285714286,
+          "sample_sd": 0.0814411017927956
+        },
+        "specificity": {
+          "mean": 0.825,
+          "sample_sd": 0.07525996611745185
+        },
+        "average_precision": {
+          "mean": 0.6133804870976287,
+          "sample_sd": 0.08787491739880511
+        },
+        "positive_f1": {
+          "mean": 0.5474883525978946,
+          "sample_sd": 0.03647034603087127
+        },
+        "accuracy": {
+          "mean": 0.7347826086956522,
+          "sample_sd": 0.03572103635903261
+        },
+        "auroc": {
+          "mean": 0.7263392857142856,
+          "sample_sd": 0.06665852814906735
+        },
+        "macro_precision": {
+          "mean": 0.6934038923845,
+          "sample_sd": 0.044995583249796085
+        },
+        "macro_recall": {
+          "mean": 0.6767857142857143,
+          "sample_sd": 0.024876128063848264
+        },
+        "weighted_f1": {
+          "mean": 0.7308435057357694,
+          "sample_sd": 0.02813136119228903
+        },
+        "weighted_precision": {
+          "mean": 0.7354775382536264,
+          "sample_sd": 0.028879983832802464
+        },
+        "weighted_recall": {
+          "mean": 0.7347826086956522,
+          "sample_sd": 0.03572103635903261
+        },
+        "gmean": {
+          "mean": 0.6567751015762799,
+          "sample_sd": 0.031411046868980615
+        },
+        "brier_score": {
+          "mean": 0.19176076016747887,
+          "sample_sd": 0.02035136295136385
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.5755966438318861,
+          "sample_sd": 0.05890864844875618
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.7050893326803431,
+        "sample_sd": 0.020127455642120266
+      },
+      "test_minus_dev_macro_f1": -0.025814463764600948,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5613299803564215,
+        0.7808594305554232
+      ]
+    },
+    {
+      "condition_id": "jev_v2/J_EAV_Q2_SLOT_MEAN",
+      "display_name": "V2 판단 · EAV Q2 · train 질문별 평균",
+      "seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "test": {
+        "macro_f1": {
+          "mean": 0.6611003922641854,
+          "sample_sd": 0.05643458161315452
+        },
+        "sensitivity": {
+          "mean": 0.5285714285714286,
+          "sample_sd": 0.0814411017927956
+        },
+        "specificity": {
+          "mean": 0.79375,
+          "sample_sd": 0.04192627457812106
+        },
+        "average_precision": {
+          "mean": 0.6062862931033742,
+          "sample_sd": 0.06142136364057559
+        },
+        "positive_f1": {
+          "mean": 0.5285896734172596,
+          "sample_sd": 0.07697188873341353
+        },
+        "accuracy": {
+          "mean": 0.7130434782608696,
+          "sample_sd": 0.04957284456952773
+        },
+        "auroc": {
+          "mean": 0.721875,
+          "sample_sd": 0.05427826106024854
+        },
+        "macro_precision": {
+          "mean": 0.6617254385399547,
+          "sample_sd": 0.05584950669839889
+        },
+        "macro_recall": {
+          "mean": 0.6611607142857143,
+          "sample_sd": 0.05717946650945705
+        },
+        "weighted_f1": {
+          "mean": 0.7129524126825476,
+          "sample_sd": 0.048623053452535966
+        },
+        "weighted_precision": {
+          "mean": 0.7133991767932862,
+          "sample_sd": 0.047812572967970264
+        },
+        "weighted_recall": {
+          "mean": 0.7130434782608696,
+          "sample_sd": 0.04957284456952773
+        },
+        "gmean": {
+          "mean": 0.6467735516875466,
+          "sample_sd": 0.06237531829626139
+        },
+        "brier_score": {
+          "mean": 0.1952845457624906,
+          "sample_sd": 0.021751795036866698
+        },
+        "categorical_cross_entropy": {
+          "mean": 0.5770256951893452,
+          "sample_sd": 0.05699658620401091
+        }
+      },
+      "dev_macro_f1": {
+        "mean": 0.7578761807850201,
+        "sample_sd": 0.04517723874556897
+      },
+      "test_minus_dev_macro_f1": -0.09677578852083468,
+      "test_macro_f1_participant_bootstrap_95ci": [
+        0.5480625751563561,
+        0.7624816698221504
+      ]
+    }
+  ],
+  "contrasts": [
+    {
+      "contrast_id": "jev_v1/RJ_DESC_minus_R0",
+      "display_name": "V1 Jev 설명 − 균등",
+      "terms": {
+        "jev_v1/RJ_DESC": 1,
+        "jev_v1/R0": -1
+      },
+      "mean_difference": -0.007471063073772544,
+      "sample_sd": 0.08962452797438132,
+      "positive_seed_count": 2,
+      "participant_bootstrap_95ci": [
+        -0.054963542605254295,
+        0.04101695403517211
+      ],
+      "primary": false,
+      "multiplicity_adjusted": false
+    },
+    {
+      "contrast_id": "jev_v1/RJ_DESC_minus_RJ_NUM",
+      "display_name": "V1 Jev 설명 − 수치 직렬화",
+      "terms": {
+        "jev_v1/RJ_DESC": 1,
+        "jev_v1/RJ_NUM": -1
+      },
+      "mean_difference": 0.013747810563994167,
+      "sample_sd": 0.0578313479001171,
+      "positive_seed_count": 2,
+      "participant_bootstrap_95ci": [
+        -0.03808749437659839,
+        0.06415901926723774
+      ],
+      "primary": false,
+      "multiplicity_adjusted": false
+    },
+    {
+      "contrast_id": "jev_v1/RJ_DESC_minus_RL_DESC",
+      "display_name": "V1 Jev 설명 − 학습형 gate",
+      "terms": {
+        "jev_v1/RJ_DESC": 1,
+        "jev_v1/RL_DESC": -1
+      },
+      "mean_difference": 0.017749522491912306,
+      "sample_sd": 0.052688923978306,
+      "positive_seed_count": 3,
+      "participant_bootstrap_95ci": [
+        -0.03511842619488536,
+        0.07012631288157445
+      ],
+      "primary": false,
+      "multiplicity_adjusted": false
+    },
+    {
+      "contrast_id": "jev_v2/placement_effect_on_jev_advantage",
+      "display_name": "(최종 표현 Jev−학습형) − (attention 행 Jev−학습형)",
+      "terms": {
+        "jev_v2/P_FINAL_JEV": 1,
+        "jev_v2/P_FINAL_LEARNED": -1,
+        "jev_v2/P_QUERY_JEV": -1,
+        "jev_v2/P_QUERY_LEARNED": 1
+      },
+      "mean_difference": -0.01518176969919911,
+      "sample_sd": 0.06549491813869843,
+      "positive_seed_count": 2,
+      "participant_bootstrap_95ci": [
+        -0.08462963773656762,
+        0.0463642211437587
+      ],
+      "primary": false,
+      "multiplicity_adjusted": false
+    },
+    {
+      "contrast_id": "jev_v2/audio_evidence",
+      "display_name": "음성 시간 정보 추가: EA Jev − E0 Jev",
+      "terms": {
+        "jev_v2/S_EA_JEV": 1,
+        "jev_v2/P_FINAL_JEV": -1
+      },
+      "mean_difference": 0.00029306251321725707,
+      "sample_sd": 0.05809361465885107,
+      "positive_seed_count": 1,
+      "participant_bootstrap_95ci": [
+        -0.04422758451167565,
+        0.04638462481310572
+      ],
+      "primary": false,
+      "multiplicity_adjusted": false
+    },
+    {
+      "contrast_id": "jev_v2/visual_evidence",
+      "display_name": "시각 시간 정보 추가: EV Jev − E0 Jev",
+      "terms": {
+        "jev_v2/S_EV_JEV": 1,
+        "jev_v2/P_FINAL_JEV": -1
+      },
+      "mean_difference": -0.011834704439530164,
+      "sample_sd": 0.0245964544858102,
+      "positive_seed_count": 1,
+      "participant_bootstrap_95ci": [
+        -0.05481816656909653,
+        0.03297884856872556
+      ],
+      "primary": false,
+      "multiplicity_adjusted": false
+    },
+    {
+      "contrast_id": "jev_v2/joint_evidence",
+      "display_name": "음성·시각 추가: EAV Jev − E0 Jev",
+      "terms": {
+        "jev_v2/S_EAV_JEV": 1,
+        "jev_v2/P_FINAL_JEV": -1
+      },
+      "mean_difference": 0.03789172005122583,
+      "sample_sd": 0.03673175401239847,
+      "positive_seed_count": 4,
+      "participant_bootstrap_95ci": [
+        -0.016604098951057765,
+        0.09916451830912208
+      ],
+      "primary": false,
+      "multiplicity_adjusted": false
+    },
+    {
+      "contrast_id": "jev_v2/rich_evidence_jev_vs_learning",
+      "display_name": "EAV Jev Q0 − EAV 학습형 gate",
+      "terms": {
+        "jev_v2/S_EAV_JEV": 1,
+        "jev_v2/S_EAV_LEARNED": -1
+      },
+      "mean_difference": 0.021749914973116003,
+      "sample_sd": 0.036184346580563076,
+      "positive_seed_count": 4,
+      "participant_bootstrap_95ci": [
+        -0.025992308189364776,
+        0.07076098965868326
+      ],
+      "primary": false,
+      "multiplicity_adjusted": false
+    },
+    {
+      "contrast_id": "jev_v2/judgment_target",
+      "display_name": "EAV Q1 − EAV Q0",
+      "terms": {
+        "jev_v2/J_EAV_Q1": 1,
+        "jev_v2/S_EAV_JEV": -1
+      },
+      "mean_difference": -0.02969076466974303,
+      "sample_sd": 0.03344122322691776,
+      "positive_seed_count": 1,
+      "participant_bootstrap_95ci": [
+        -0.09116595849933921,
+        0.025250503330837032
+      ],
+      "primary": false,
+      "multiplicity_adjusted": false
+    },
+    {
+      "contrast_id": "jev_v2/comparative_decision_protocol",
+      "display_name": "EAV Q2 − EAV Q1",
+      "terms": {
+        "jev_v2/J_EAV_Q2": 1,
+        "jev_v2/J_EAV_Q1": -1
+      },
+      "mean_difference": -0.00828498238982307,
+      "sample_sd": 0.053161791366250946,
+      "positive_seed_count": 1,
+      "participant_bootstrap_95ci": [
+        -0.05456300748803092,
+        0.04062827089726011
+      ],
+      "primary": false,
+      "multiplicity_adjusted": false
+    },
+    {
+      "contrast_id": "jev_v2/S_EAV_JEV_minus_S_EAV_GLOBAL_MEAN",
+      "display_name": "EAV Q0 동적 − train 전체 평균",
+      "terms": {
+        "jev_v2/S_EAV_JEV": 1,
+        "jev_v2/S_EAV_GLOBAL_MEAN": -1
+      },
+      "mean_difference": 0.011819202870039925,
+      "sample_sd": 0.03621628548391755,
+      "positive_seed_count": 2,
+      "participant_bootstrap_95ci": [
+        -0.0357900152445474,
+        0.05900653540374393
+      ],
+      "primary": false,
+      "multiplicity_adjusted": false
+    },
+    {
+      "contrast_id": "jev_v2/S_EAV_JEV_minus_S_EAV_SLOT_MEAN",
+      "display_name": "EAV Q0 동적 − train 질문별 평균",
+      "terms": {
+        "jev_v2/S_EAV_JEV": 1,
+        "jev_v2/S_EAV_SLOT_MEAN": -1
+      },
+      "mean_difference": 0.04852709395365895,
+      "sample_sd": 0.06162268117072546,
+      "positive_seed_count": 4,
+      "participant_bootstrap_95ci": [
+        -0.02368651994019212,
+        0.12229714166677609
+      ],
+      "primary": false,
+      "multiplicity_adjusted": false
+    },
+    {
+      "contrast_id": "jev_v2/J_EAV_Q2_minus_J_EAV_Q2_GLOBAL_MEAN",
+      "display_name": "EAV Q2 동적 − train 전체 평균",
+      "terms": {
+        "jev_v2/J_EAV_Q2": 1,
+        "jev_v2/J_EAV_Q2_GLOBAL_MEAN": -1
+      },
+      "mean_difference": -0.024434752379249237,
+      "sample_sd": 0.03431591401811906,
+      "positive_seed_count": 2,
+      "participant_bootstrap_95ci": [
+        -0.06640728910659925,
+        0.017980379962123375
+      ],
+      "primary": false,
+      "multiplicity_adjusted": false
+    },
+    {
+      "contrast_id": "jev_v2/J_EAV_Q2_minus_J_EAV_Q2_SLOT_MEAN",
+      "display_name": "EAV Q2 동적 − train 질문별 평균",
+      "terms": {
+        "jev_v2/J_EAV_Q2": 1,
+        "jev_v2/J_EAV_Q2_SLOT_MEAN": -1
+      },
+      "mean_difference": -0.006260275727692432,
+      "sample_sd": 0.029982108144370734,
+      "positive_seed_count": 1,
+      "participant_bootstrap_95ci": [
+        -0.0468101255982961,
+        0.035231459794327916
+      ],
+      "primary": false,
+      "multiplicity_adjusted": false
+    }
+  ],
+  "diagnostics": [
+    {
+      "condition_id": "jev_v1/RJ_DESC",
+      "display_name": "V1 · E0 설명 · Jev Q0",
+      "mode": "QA",
+      "completed_seeds": 5,
+      "participants": 46,
+      "replicates_per_seed": 100,
+      "label_flips": 29,
+      "repeated_predictions": 23000,
+      "label_flip_fraction": 0.0012608695652173913,
+      "mean_absolute_probability_change": 0.0012434629775816574,
+      "mean_macro_f1_delta_from_clean": -0.0013216842064307536,
+      "mean_source_moved_fraction": 0.9743398328690808,
+      "mean_numerically_changed_fraction": 0.9742952646239554,
+      "shuffle_population": "API-active QA"
+    },
+    {
+      "condition_id": "jev_v1/RJ_DESC",
+      "display_name": "V1 · E0 설명 · Jev Q0",
+      "mode": "TOPIC",
+      "completed_seeds": 5,
+      "participants": 46,
+      "replicates_per_seed": 100,
+      "label_flips": 99,
+      "repeated_predictions": 23000,
+      "label_flip_fraction": 0.004304347826086957,
+      "mean_absolute_probability_change": 0.0023300125224050136,
+      "mean_macro_f1_delta_from_clean": -0.005834988101533581,
+      "mean_source_moved_fraction": 0.9535543175487464,
+      "mean_numerically_changed_fraction": 0.9534428969359331,
+      "shuffle_population": "API-active QA"
+    },
+    {
+      "condition_id": "jev_v2/P_QUERY_JEV",
+      "display_name": "V2 위치 · attention 행 · E0 Jev Q0",
+      "mode": "QA",
+      "completed_seeds": 5,
+      "participants": 46,
+      "replicates_per_seed": 100,
+      "label_flips": 13,
+      "repeated_predictions": 23000,
+      "label_flip_fraction": 0.0005652173913043478,
+      "mean_absolute_probability_change": 0.0013234481916879304,
+      "mean_macro_f1_delta_from_clean": -0.0008784722222222206,
+      "mean_source_moved_fraction": 0.9745494994438263,
+      "mean_numerically_changed_fraction": 0.9744994438264737,
+      "shuffle_population": "Common eligible QA including neutral fallback"
+    },
+    {
+      "condition_id": "jev_v2/P_QUERY_JEV",
+      "display_name": "V2 위치 · attention 행 · E0 Jev Q0",
+      "mode": "TOPIC",
+      "completed_seeds": 5,
+      "participants": 46,
+      "replicates_per_seed": 100,
+      "label_flips": 41,
+      "repeated_predictions": 23000,
+      "label_flip_fraction": 0.0017826086956521739,
+      "mean_absolute_probability_change": 0.0022122494924115017,
+      "mean_macro_f1_delta_from_clean": -0.0027705662393162343,
+      "mean_source_moved_fraction": 0.9529199110122357,
+      "mean_numerically_changed_fraction": 0.9526473859844272,
+      "shuffle_population": "Common eligible QA including neutral fallback"
+    },
+    {
+      "condition_id": "jev_v2/P_FINAL_JEV",
+      "display_name": "V2 위치 · 최종 표현 · E0 Jev Q0",
+      "mode": "QA",
+      "completed_seeds": 5,
+      "participants": 46,
+      "replicates_per_seed": 100,
+      "label_flips": 96,
+      "repeated_predictions": 23000,
+      "label_flip_fraction": 0.0041739130434782605,
+      "mean_absolute_probability_change": 0.0023077508008573205,
+      "mean_macro_f1_delta_from_clean": -0.0032264785279864216,
+      "mean_source_moved_fraction": 0.9745494994438263,
+      "mean_numerically_changed_fraction": 0.9744994438264737,
+      "shuffle_population": "Common eligible QA including neutral fallback"
+    },
+    {
+      "condition_id": "jev_v2/P_FINAL_JEV",
+      "display_name": "V2 위치 · 최종 표현 · E0 Jev Q0",
+      "mode": "TOPIC",
+      "completed_seeds": 5,
+      "participants": 46,
+      "replicates_per_seed": 100,
+      "label_flips": 37,
+      "repeated_predictions": 23000,
+      "label_flip_fraction": 0.001608695652173913,
+      "mean_absolute_probability_change": 0.003408796137664467,
+      "mean_macro_f1_delta_from_clean": -0.0016013212511182936,
+      "mean_source_moved_fraction": 0.9529199110122357,
+      "mean_numerically_changed_fraction": 0.9526473859844272,
+      "shuffle_population": "Common eligible QA including neutral fallback"
+    },
+    {
+      "condition_id": "jev_v2/S_EA_JEV",
+      "display_name": "V2 직렬화 · EA · Jev Q0",
+      "mode": "QA",
+      "completed_seeds": 5,
+      "participants": 46,
+      "replicates_per_seed": 100,
+      "label_flips": 41,
+      "repeated_predictions": 23000,
+      "label_flip_fraction": 0.0017826086956521739,
+      "mean_absolute_probability_change": 0.0021676704802084715,
+      "mean_macro_f1_delta_from_clean": -0.0006326246011576209,
+      "mean_source_moved_fraction": 0.9745494994438263,
+      "mean_numerically_changed_fraction": 0.9744716351501667,
+      "shuffle_population": "Common eligible QA including neutral fallback"
+    },
+    {
+      "condition_id": "jev_v2/S_EA_JEV",
+      "display_name": "V2 직렬화 · EA · Jev Q0",
+      "mode": "TOPIC",
+      "completed_seeds": 5,
+      "participants": 46,
+      "replicates_per_seed": 100,
+      "label_flips": 262,
+      "repeated_predictions": 23000,
+      "label_flip_fraction": 0.011391304347826087,
+      "mean_absolute_probability_change": 0.0030877215191721917,
+      "mean_macro_f1_delta_from_clean": -0.0021399422266751775,
+      "mean_source_moved_fraction": 0.9529199110122357,
+      "mean_numerically_changed_fraction": 0.9527308120133481,
+      "shuffle_population": "Common eligible QA including neutral fallback"
+    },
+    {
+      "condition_id": "jev_v2/S_EV_JEV",
+      "display_name": "V2 직렬화 · EV · Jev Q0",
+      "mode": "QA",
+      "completed_seeds": 5,
+      "participants": 46,
+      "replicates_per_seed": 100,
+      "label_flips": 27,
+      "repeated_predictions": 23000,
+      "label_flip_fraction": 0.0011739130434782609,
+      "mean_absolute_probability_change": 0.002401955334004015,
+      "mean_macro_f1_delta_from_clean": -0.0009928132915486803,
+      "mean_source_moved_fraction": 0.9745494994438263,
+      "mean_numerically_changed_fraction": 0.9744883203559509,
+      "shuffle_population": "Common eligible QA including neutral fallback"
+    },
+    {
+      "condition_id": "jev_v2/S_EV_JEV",
+      "display_name": "V2 직렬화 · EV · Jev Q0",
+      "mode": "TOPIC",
+      "completed_seeds": 5,
+      "participants": 46,
+      "replicates_per_seed": 100,
+      "label_flips": 17,
+      "repeated_predictions": 23000,
+      "label_flip_fraction": 0.0007391304347826087,
+      "mean_absolute_probability_change": 0.003308003314305097,
+      "mean_macro_f1_delta_from_clean": -0.0006434168476437661,
+      "mean_source_moved_fraction": 0.9529199110122357,
+      "mean_numerically_changed_fraction": 0.9528754171301445,
+      "shuffle_population": "Common eligible QA including neutral fallback"
+    },
+    {
+      "condition_id": "jev_v2/S_EAV_JEV",
+      "display_name": "V2 직렬화 · EAV · Jev Q0",
+      "mode": "QA",
+      "completed_seeds": 5,
+      "participants": 46,
+      "replicates_per_seed": 100,
+      "label_flips": 81,
+      "repeated_predictions": 23000,
+      "label_flip_fraction": 0.0035217391304347826,
+      "mean_absolute_probability_change": 0.0021609724948648363,
+      "mean_macro_f1_delta_from_clean": 0.003281118881118885,
+      "mean_source_moved_fraction": 0.9745494994438263,
+      "mean_numerically_changed_fraction": 0.9745383759733035,
+      "shuffle_population": "Common eligible QA including neutral fallback"
+    },
+    {
+      "condition_id": "jev_v2/S_EAV_JEV",
+      "display_name": "V2 직렬화 · EAV · Jev Q0",
+      "mode": "TOPIC",
+      "completed_seeds": 5,
+      "participants": 46,
+      "replicates_per_seed": 100,
+      "label_flips": 56,
+      "repeated_predictions": 23000,
+      "label_flip_fraction": 0.002434782608695652,
+      "mean_absolute_probability_change": 0.0031692381938919424,
+      "mean_macro_f1_delta_from_clean": 0.0014773122758315793,
+      "mean_source_moved_fraction": 0.9529199110122357,
+      "mean_numerically_changed_fraction": 0.9528809788654058,
+      "shuffle_population": "Common eligible QA including neutral fallback"
+    },
+    {
+      "condition_id": "jev_v2/J_EAV_Q1",
+      "display_name": "V2 판단 · EAV · Jev Q1",
+      "mode": "QA",
+      "completed_seeds": 5,
+      "participants": 46,
+      "replicates_per_seed": 100,
+      "label_flips": 398,
+      "repeated_predictions": 23000,
+      "label_flip_fraction": 0.017304347826086957,
+      "mean_absolute_probability_change": 0.006526037987787277,
+      "mean_macro_f1_delta_from_clean": 0.0006071969265538512,
+      "mean_source_moved_fraction": 0.9745494994438263,
+      "mean_numerically_changed_fraction": 0.9745494994438263,
+      "shuffle_population": "Common eligible QA including neutral fallback"
+    },
+    {
+      "condition_id": "jev_v2/J_EAV_Q1",
+      "display_name": "V2 판단 · EAV · Jev Q1",
+      "mode": "TOPIC",
+      "completed_seeds": 5,
+      "participants": 46,
+      "replicates_per_seed": 100,
+      "label_flips": 274,
+      "repeated_predictions": 23000,
+      "label_flip_fraction": 0.01191304347826087,
+      "mean_absolute_probability_change": 0.0054780943896621465,
+      "mean_macro_f1_delta_from_clean": -0.001913922335309205,
+      "mean_source_moved_fraction": 0.9529199110122357,
+      "mean_numerically_changed_fraction": 0.9527641824249166,
+      "shuffle_population": "Common eligible QA including neutral fallback"
+    },
+    {
+      "condition_id": "jev_v2/J_EAV_Q2",
+      "display_name": "V2 판단 · EAV · Jev Q2",
+      "mode": "QA",
+      "completed_seeds": 5,
+      "participants": 46,
+      "replicates_per_seed": 100,
+      "label_flips": 237,
+      "repeated_predictions": 23000,
+      "label_flip_fraction": 0.010304347826086956,
+      "mean_absolute_probability_change": 0.005356542783323676,
+      "mean_macro_f1_delta_from_clean": 0.0034540919872419985,
+      "mean_source_moved_fraction": 0.9745494994438263,
+      "mean_numerically_changed_fraction": 0.974432703003337,
+      "shuffle_population": "Common eligible QA including neutral fallback"
+    },
+    {
+      "condition_id": "jev_v2/J_EAV_Q2",
+      "display_name": "V2 판단 · EAV · Jev Q2",
+      "mode": "TOPIC",
+      "completed_seeds": 5,
+      "participants": 46,
+      "replicates_per_seed": 100,
+      "label_flips": 145,
+      "repeated_predictions": 23000,
+      "label_flip_fraction": 0.006304347826086957,
+      "mean_absolute_probability_change": 0.004967505911365151,
+      "mean_macro_f1_delta_from_clean": 0.004573732751422763,
+      "mean_source_moved_fraction": 0.9529199110122357,
+      "mean_numerically_changed_fraction": 0.9528921023359287,
+      "shuffle_population": "Common eligible QA including neutral fallback"
+    }
+  ],
+  "unavailable_conditions": [
+    "C_LEARNED",
+    "C_JEV_Q2",
+    "C_GLOBAL_MEAN_Q2",
+    "C_SLOT_MEAN_Q2"
+  ],
+  "unavailable_original_primary": "C_JEV_Q2 minus C_LEARNED",
+  "limitations_ko": [
+    "공식 test는 과거 HiQuE 평가와 전사 매핑 검토에서 이미 노출되었다. 새 미노출 독립 holdout이 아니다.",
+    "기존 dev 최소 CE checkpoint를 그대로 평가했다. 재학습·미세조정·test threshold 탐색·test 기반 조건 재선택은 하지 않았다.",
+    "Dev와 test의 차이는 서로 다른 참가자 집단의 기술적 비교이며, 개선 효과나 짝지은 추정량이 아니다.",
+    "Baseline, V1, V2 사이에는 과거 실행 조건의 차이가 있다. 각 실험군 내부의 지정된 대조를 중심으로 해석한다.",
+    "±는 5개 seed 지표의 표본 SD(ddof=1)이며 신뢰구간이 아니다. 확률 앙상블도 아니다.",
+    "95% CI는 같은 참가자 추출을 조건·seed 간 공유하는 클래스별 층화 paired participant bootstrap 10,000회이며 고정 모델에 조건부이다.",
+    "14개 대비는 모두 탐색적 비교이며 다중비교 보정을 하지 않았다. CI가 0을 포함하지 않아도 확정적 우월성으로 확대하지 않는다.",
+    "Caption EAVC 4개 조건과 원래 주 비교 C_JEV_Q2 − C_LEARNED는 여전히 미평가이다. 다른 대비로 주 비교를 대체하지 않는다.",
+    "가중치 교란의 23,000회는 46명 × 5개 seed × 100회 반복 예측이다. 23,000명의 독립 참가자가 아니다.",
+    "TOPIC 교란은 같은 질문 슬롯에서 참가자 간 gain을 교환하고, QA 교란은 참가자 안에서 QA 간 gain을 교환한다.",
+    "V1 교란은 API-active QA만, V2 교란은 중립 fallback을 포함한 공통 eligible QA를 대상으로 한다.",
+    "이 결과로 SOTA, 임상적 신뢰도, 확률 보정의 유효성을 주장하지 않는다."
+  ]
+}

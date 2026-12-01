@@ -53,6 +53,6 @@ A response is eligible when it has a question, all three modalities, and an obse
 
 ## What you need to redo the experiments
 
-Not provided here: DAIC-WOZ access, the observation-record templates and script, `jev-1.13.0` and its outputs, the HiQuE-derived predictor, and the training and evaluation code. See `LIMITATIONS_AND_PROVENANCE.md`.
+The study implementation is in [experiments](../experiments/). A participant-level rerun requires approved DAIC-WOZ access, prepared features, compatible Jev outputs or authorized service access, and the historical software environment. The frozen-model evaluation also requires the original checkpoints.
 
 Request access through the [USC DAIC-WOZ project](https://dcapswoz.ict.usc.edu/).

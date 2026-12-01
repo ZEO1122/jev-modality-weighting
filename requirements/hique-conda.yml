@@ -1,0 +1,9 @@
+name: hique
+channels:
+  - defaults
+dependencies:
+  # Python was not specified by the author. 3.9 supports the pinned binary wheels.
+  - python=3.9
+  - pip=24.0
+  - pip:
+      - -r hique-notebook.txt

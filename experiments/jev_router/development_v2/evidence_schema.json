@@ -1,0 +1,376 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:urop:hique:serialization-evidence:v2-draft1",
+  "title": "Planned HiQuE V10 LAST serialization evidence envelope",
+  "description": "Storage-only preparation contract. This entire envelope, including evidence_record, must never be sent as the provider state. E0 provider state is the exact frozen legacy_s0 object with unchanged canonical bytes. Rich profiles use a separately specified flat renderer. No new event measurements or captions have been extracted by this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "evidence_profile", "evidence_record", "private_provenance"],
+  "properties": {
+    "schema_version": {"const": "hique_evidence_v2_draft1"},
+    "evidence_profile": {
+      "enum": ["E0", "EA", "EV", "EAV", "EAVC"]
+    },
+    "evidence_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["legacy_s0", "alignment", "extensions"],
+      "properties": {
+        "legacy_s0": {"$ref": "#/$defs/legacy_state"},
+        "alignment": {"$ref": "#/$defs/alignment"},
+        "extensions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["audio_temporal", "visual_events", "participant_relative", "audio_caption"],
+          "properties": {
+            "audio_temporal": {"type": "array", "items": {"$ref": "#/$defs/audio_observation"}},
+            "visual_events": {"type": "array", "items": {"$ref": "#/$defs/visual_observation"}},
+            "participant_relative": {"type": "array", "maxItems": 0, "description": "Reserved for a later protocol; excluded from E0/EA/EV/EAV/EAVC."},
+            "audio_caption": {"$ref": "#/$defs/caption"}
+          }
+        }
+      }
+    },
+    "private_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["participant_id", "split", "slot", "anchor_event_id", "baseline_feature_sha256", "legacy_record_sha256", "serializer_spec_sha256", "source_bindings", "preparation_only"],
+      "properties": {
+        "participant_id": {"type": "integer", "minimum": 1},
+        "split": {"enum": ["train", "dev"]},
+        "slot": {"type": "integer", "minimum": 0, "maximum": 84},
+        "anchor_event_id": {"type": "string", "minLength": 1},
+        "baseline_feature_sha256": {"$ref": "#/$defs/sha256"},
+        "legacy_record_sha256": {"$ref": "#/$defs/sha256"},
+        "serializer_spec_sha256": {"$ref": "#/$defs/sha256"},
+        "source_bindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["evidence_key", "source_kind", "member_sha256", "source_spans_sha256", "extractor_spec_sha256", "extraction_status"],
+            "properties": {
+              "evidence_key": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+              "source_kind": {"enum": ["frozen_A88", "frozen_V272", "CLNF_AUs", "CLNF_pose", "CLNF_gaze", "AUDIO_waveform", "selected_answer_spans"]},
+              "member_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+              "source_spans_sha256": {"$ref": "#/$defs/sha256"},
+              "extractor_spec_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+              "extraction_status": {"enum": ["legacy_verified", "not_extracted", "extracted_verified", "failed"]}
+            }
+          }
+        },
+        "preparation_only": {"type": "boolean"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"evidence_profile": {"const": "E0"}}},
+      "then": {"properties": {"evidence_record": {"properties": {"extensions": {"properties": {
+        "audio_temporal": {"maxItems": 0}, "visual_events": {"maxItems": 0},
+        "participant_relative": {"maxItems": 0},
+        "audio_caption": {"properties": {"status": {"const": "not_generated"}}}
+      }}}}}}
+    },
+    {
+      "if": {"properties": {"private_provenance": {"properties": {"preparation_only": {"const": true}}}}},
+      "then": {"properties": {"evidence_record": {"properties": {"extensions": {"properties": {
+        "audio_temporal": {"items": {"properties": {"status": {"not": {"const": "observed"}}}}},
+        "visual_events": {"items": {"properties": {"status": {"not": {"const": "observed"}}}}},
+        "participant_relative": {"items": {"properties": {"status": {"not": {"const": "observed"}}}}},
+        "audio_caption": {"properties": {"status": {"not": {"const": "generated_unverified"}}}}
+      }}}}}}
+    },
+    {
+      "if": {"properties": {"evidence_profile": {"const": "EA"}}},
+      "then": {"properties": {"evidence_record": {"properties": {"extensions": {"properties": {"visual_events": {"maxItems": 0}}}}}}}
+    },
+    {
+      "if": {"properties": {"evidence_profile": {"const": "EV"}}},
+      "then": {"properties": {"evidence_record": {"properties": {"extensions": {"properties": {"audio_temporal": {"maxItems": 0}}}}}}}
+    },
+    {
+      "if": {"properties": {"evidence_profile": {"enum": ["E0", "EA", "EV", "EAV"]}}},
+      "then": {"properties": {"evidence_record": {"properties": {"extensions": {"properties": {"audio_caption": {"properties": {"status": {"const": "not_generated"}}}}}}}}}
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "nullable_number": {"type": ["number", "null"]},
+    "fraction": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "q25", "q75", "status"],
+      "properties": {
+        "count": {"type": "integer", "minimum": 0},
+        "q25": {"$ref": "#/$defs/nullable_number"},
+        "q75": {"$ref": "#/$defs/nullable_number"},
+        "status": {"enum": ["resolved", "constant_reference", "insufficient_reference"]}
+      }
+    },
+    "legacy_measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_feature", "value", "units", "validity", "training_reference"],
+      "properties": {
+        "source_feature": {"type": "string"},
+        "value": {"$ref": "#/$defs/nullable_number"},
+        "units": {"type": "string"},
+        "validity": {"enum": ["finite_extractor_output_detection_validity_unverified", "finite_sample_statistic", "unknown"]},
+        "training_reference": {"$ref": "#/$defs/reference"}
+      }
+    },
+    "window_reference": {
+      "description": "Separate reference fitted on valid, unaugmented train window-level measurements. The frozen whole-response S0 reference is not interchangeable with this reference.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fit_split", "fit_population", "quantile_method", "minimum_count", "count", "q25", "q75", "status"],
+      "properties": {
+        "fit_split": {"const": "train"},
+        "fit_population": {"const": "unaugmented_selected_contiguous_audio_windows"},
+        "quantile_method": {"const": "linear"},
+        "minimum_count": {"const": 20},
+        "count": {"type": "integer", "minimum": 0},
+        "q25": {"$ref": "#/$defs/nullable_number"},
+        "q75": {"$ref": "#/$defs/nullable_number"},
+        "status": {"enum": ["resolved", "constant_reference", "insufficient_reference"]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "insufficient_reference"}}},
+          "then": {"properties": {"count": {"maximum": 19}, "q25": {"type": "null"}, "q75": {"type": "null"}}},
+          "else": {"properties": {"count": {"minimum": 20}, "q25": {"type": "number"}, "q75": {"type": "number"}}}
+        }
+      ]
+    },
+    "legacy_state": {
+      "description": "The frozen original DESC S0 state is stored without alteration. It retains nine named audio measurements and one landmark-dispersion statistic. Its canonical bytes alone are the E0 provider state; the surrounding storage envelope and alignment are not sent for E0.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "question", "text", "audio", "visual", "shared_limits"],
+      "properties": {
+        "scope": {"type": "string"},
+        "question": {
+          "type": "object", "additionalProperties": false,
+          "required": ["text", "type", "root_topic"],
+          "properties": {
+            "text": {"type": "string"}, "type": {"enum": ["Primary", "Follow-up"]},
+            "root_topic": {"type": ["string", "integer", "null"]}
+          }
+        },
+        "text": {
+          "type": "object", "additionalProperties": false,
+          "required": ["available", "answer", "transcription_source", "limits"],
+          "properties": {
+            "available": {"type": "boolean"}, "answer": {"type": "string"},
+            "transcription_source": {"const": "provided transcript"},
+            "limits": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "audio": {
+          "type": "object", "additionalProperties": false,
+          "required": ["available", "measurements", "observed_coverage", "answer_span_duration_seconds", "limits"],
+          "properties": {
+            "available": {"type": "boolean"},
+            "measurements": {
+              "type": "object", "additionalProperties": false,
+              "required": ["pitch_level", "pitch_variation", "loudness_level", "loudness_variation", "jitter", "shimmer", "harmonicity", "voiced_length", "unvoiced_length"],
+              "properties": {
+                "pitch_level": {"$ref": "#/$defs/legacy_measurement"},
+                "pitch_variation": {"$ref": "#/$defs/legacy_measurement"},
+                "loudness_level": {"$ref": "#/$defs/legacy_measurement"},
+                "loudness_variation": {"$ref": "#/$defs/legacy_measurement"},
+                "jitter": {"$ref": "#/$defs/legacy_measurement"},
+                "shimmer": {"$ref": "#/$defs/legacy_measurement"},
+                "harmonicity": {"$ref": "#/$defs/legacy_measurement"},
+                "voiced_length": {"$ref": "#/$defs/legacy_measurement"},
+                "unvoiced_length": {"$ref": "#/$defs/legacy_measurement"}
+              }
+            },
+            "observed_coverage": {"$ref": "#/$defs/fraction"},
+            "answer_span_duration_seconds": {"type": "number", "minimum": 0},
+            "description": {"type": "string"},
+            "limits": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "visual": {
+          "type": "object", "additionalProperties": false,
+          "required": ["available", "measurements", "observed_coverage", "selected_sample_count", "limits"],
+          "properties": {
+            "available": {"type": "boolean"},
+            "measurements": {
+              "type": "object", "additionalProperties": false,
+              "required": ["landmark_dispersion"],
+              "properties": {"landmark_dispersion": {"$ref": "#/$defs/legacy_measurement"}}
+            },
+            "observed_coverage": {"$ref": "#/$defs/fraction"},
+            "selected_sample_count": {"type": ["integer", "null"], "minimum": 0},
+            "description": {"type": "string"},
+            "limits": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "shared_limits": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "alignment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["time_origin", "time_axis", "answer_span_count", "answer_span_duration_seconds", "text_prefix_limit_tokens", "text_retained_tokens", "text_was_truncated", "audio_scope", "visual_scope", "token_to_time_alignment"],
+      "properties": {
+        "time_origin": {"const": "start_of_selected_qa"},
+        "time_axis": {"const": "source_elapsed_seconds_gaps_preserved"},
+        "answer_span_count": {"type": "integer", "minimum": 1},
+        "answer_span_duration_seconds": {"type": "number", "minimum": 0},
+        "text_prefix_limit_tokens": {"const": 510},
+        "text_retained_tokens": {"type": "integer", "minimum": 0, "maximum": 510},
+        "text_was_truncated": {"type": "boolean"},
+        "audio_scope": {"const": "full_selected_answer_spans"},
+        "visual_scope": {"const": "same_selected_answer_spans"},
+        "token_to_time_alignment": {"enum": ["not_available", "verified_separate_alignment"]}
+      }
+    },
+    "interval": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "required": ["start_s", "end_s", "source_span_index"],
+      "properties": {
+        "start_s": {"type": "number", "minimum": 0},
+        "end_s": {"type": "number", "minimum": 0},
+        "source_span_index": {"type": "integer", "minimum": 0}
+      }
+    },
+    "observation": {
+      "type": "object",
+      "required": ["evidence_key", "status", "source_stream", "source_fields", "aggregation", "value", "units", "interval", "observed_coverage", "valid_samples", "description", "limitations"],
+      "properties": {
+        "evidence_key": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "status": {"enum": ["not_extracted", "observed", "missing", "tracking_failed", "insufficient_samples", "unsupported"]},
+        "source_stream": {"type": "string"},
+        "source_fields": {"type": "array", "items": {"type": "string"}},
+        "aggregation": {"enum": ["planned_not_computed", "frozen_named_statistic", "window_functional", "window_mean", "window_change", "presence_fraction", "continuous_active_duration", "time_weighted_mean", "median", "interquartile_range", "median_absolute_angular_velocity", "angle_change", "angular_velocity", "direction_change", "relative_to_own_valid_qa"]},
+        "value": {"$ref": "#/$defs/nullable_number"},
+        "units": {"enum": ["seconds", "semitones", "normalized_standard_deviation", "OpenSMILE_loudness_units", "decibels", "local_period_ratio", "AU_intensity_0_to_5", "fraction", "radians", "radians_per_second", "direction_vector_change", "training_reference_relative", "unknown"]},
+        "interval": {"$ref": "#/$defs/interval"},
+        "source_intervals": {
+          "description": "Contiguous source-span intersections retained for a visual temporal bin; never one synthetic interval spanning the gaps.",
+          "type": "array", "minItems": 1,
+          "items": {"allOf": [{"$ref": "#/$defs/interval"}, {"type": "object"}]}
+        },
+        "temporal_bin_index": {"type": "integer", "minimum": 0, "maximum": 2},
+        "observed_coverage": {"$ref": "#/$defs/fraction"},
+        "valid_samples": {"type": ["integer", "null"], "minimum": 0},
+        "description": {"type": ["string", "null"]},
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "observed"}}}, "then": {"properties": {"value": {"type": "number"}, "description": {"type": "string"}}}, "else": {"properties": {"value": {"type": "null"}}}}
+      ]
+    },
+    "audio_observation": {
+      "allOf": [
+        {"$ref": "#/$defs/observation"},
+        {"properties": {
+          "source_stream": {"enum": ["frozen_A88", "AUDIO_waveform"]},
+          "window_reference": {"$ref": "#/$defs/window_reference"},
+          "category": {"enum": ["low", "typical", "high", "unknown", "unresolved"]}
+        }},
+        {
+          "if": {"properties": {"status": {"const": "observed"}, "source_stream": {"const": "AUDIO_waveform"}, "aggregation": {"const": "window_functional"}}},
+          "then": {
+            "required": ["window_reference", "category"],
+            "properties": {
+              "interval": {"type": "object"},
+              "source_fields": {
+                "type": "array", "minItems": 1, "maxItems": 1,
+                "items": {"enum": ["F0semitoneFrom27.5Hz_sma3nz_amean", "F0semitoneFrom27.5Hz_sma3nz_stddevNorm", "loudness_sma3_amean", "loudness_sma3_stddevNorm", "jitterLocal_sma3nz_amean", "shimmerLocaldB_sma3nz_amean", "HNRdBACF_sma3nz_amean", "MeanVoicedSegmentLengthSec", "MeanUnvoicedSegmentLength"]}
+              }
+            },
+            "allOf": [
+              {
+                "if": {"properties": {"window_reference": {"properties": {"status": {"const": "resolved"}}}}},
+                "then": {"properties": {"category": {"enum": ["low", "typical", "high"]}}},
+                "else": {"properties": {"category": {"const": "unresolved"}}}
+              }
+            ]
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "visual_observation": {
+      "allOf": [
+        {"$ref": "#/$defs/observation"},
+        {"properties": {
+          "source_stream": {"enum": ["CLNF_AUs", "CLNF_pose"]},
+          "weighting_policy": {"const": "valid_covered_time_no_gap_bridging"}
+        }},
+        {
+          "if": {"properties": {"status": {"const": "observed"}, "aggregation": {"enum": ["time_weighted_mean", "presence_fraction"]}}},
+          "then": {"required": ["weighting_policy"], "properties": {"source_stream": {"const": "CLNF_AUs"}}}
+        },
+        {
+          "if": {"properties": {"status": {"const": "observed"}, "aggregation": {"enum": ["median", "interquartile_range"]}}},
+          "then": {"properties": {
+            "source_stream": {"const": "CLNF_pose"}, "units": {"const": "radians"},
+            "source_fields": {"minItems": 1, "maxItems": 1, "items": {"enum": ["Rx", "Ry", "Rz"]}}
+          }}
+        },
+        {
+          "if": {"properties": {"status": {"const": "observed"}, "aggregation": {"const": "median_absolute_angular_velocity"}}},
+          "then": {"properties": {
+            "source_stream": {"const": "CLNF_pose"}, "units": {"const": "radians_per_second"},
+            "source_fields": {"minItems": 1, "maxItems": 1, "items": {"enum": ["Rx", "Ry", "Rz"]}}
+          }}
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "caption": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "source_stream", "text", "model_revision", "model_inference_not_measurement", "transcript_supplied", "limitations"],
+      "properties": {
+        "status": {"enum": ["not_generated", "generated_unverified", "generation_failed", "unsupported"]},
+        "source_stream": {"const": "AUDIO_waveform"},
+        "text": {"type": ["string", "null"]},
+        "model_revision": {"type": ["string", "null"]},
+        "model_inference_not_measurement": {"const": true},
+        "transcript_supplied": {"type": "boolean"},
+        "limitations": {"type": "array", "items": {"type": "string"}}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "generated_unverified"}}}, "then": {"properties": {"text": {"type": "string", "minLength": 1}, "model_revision": {"type": "string", "minLength": 1}}}, "else": {"properties": {"text": {"type": "null"}}}}
+      ]
+    }
+  },
+  "x-planned-renderer-contract-not-implemented": {
+    "never_send": ["the whole envelope", "evidence_record", "private_provenance", "clinical labels", "source paths"],
+    "E0": "Return exact legacy_s0 with byte-identical original canonical serialization. Do not insert alignment, extensions, wrapper keys, history or new descriptions.",
+    "EA": "Clone legacy_s0 and add extensions.audio_temporal as audio.temporal plus alignment. Keep original question/text/audio measurements/visual fields unchanged.",
+    "EV": "Clone legacy_s0 and add extensions.visual_events as visual.events plus alignment. Keep original question/text/audio fields/visual measurements unchanged.",
+    "EAV": "Clone legacy_s0 and add audio.temporal, visual.events and alignment as above.",
+    "EAVC": "Clone legacy_s0 and add audio.temporal, visual.events, alignment and extensions.audio_caption as audio.caption; identify the caption as a model inference.",
+    "deferred": ["participant-relative reference", "gaze-derived events", "parent question or conversation history"],
+    "text_scope": "Same selected QA, original first510contenttokens only; no parent/history/extra answers."
+  },
+  "x-semantic-validation-required-before-any-future-extraction": [
+    "Only the rendered flat provider state may enter a future request; private provenance, clinical labels and source paths must not.",
+    "legacy_s0 must equal the frozen original state; representation-only changes must preserve all numeric facts and reference bins.",
+    "Any extension evidence must have a matching private source binding. not_extracted, missing and observed zero are different states.",
+    "window_functional means the same named eGeMAPSv02 functional recomputed within one retained contiguous audio window, not the mean of precomputed whole-response values or a new LLD definition.",
+    "Audio windows use2s duration and2s hop within each selected response span, retain durations>=0.5s, and select first/middle/last distinct chronological windows as specified in protocol.json.",
+    "Each observed window_functional carries its separate train-only window_reference and category. Fit Q25/Q75 with linear quantiles on unaugmented selected train windows, minimum20; never reuse S0 whole-response bins or include dev/test values.",
+    "Resolved window categories use x<Q25 low, x>Q75 high, otherwise typical; constant or insufficient references use unresolved, unavailable measurements use unknown. Check numeric ordering/equality of reference boundaries and categories in the future semantic validator.",
+    "AU intensity channels present are 01,02,04,05,06,09,10,12,14,15,17,20,25,26; AU presence channels are only 04,12,15,23,28,45.",
+    "Do not derive binary AU presence from intensity without a separately frozen, justified rule. No absent AU channel may be invented.",
+    "Intervals are relative to this QA's source start, preserve source gaps, satisfy end_s>start_s, and remain within the indexed selected response span.",
+    "No AU continuity or angular derivative may bridge failed frames, scrubbed intervals, source gaps or different response spans.",
+    "Visual summaries use three equal-duration bins on cumulative selected-response time. Store every contiguous source intersection in source_intervals with its source_span_index; temporal_bin_index is0,1or2.",
+    "AU presence_fraction and time_weighted_mean use valid covered time without gap bridging; continuous_active_duration requires at least3 consecutive source frames. Minimum3validframes per local visual bin otherwise unknown.",
+    "Pose medians and interquartile ranges are calculated per Rx/Ry/Rz channel in radians. median_absolute_angular_velocity uses abs(atan2(sin(delta),cos(delta))/dt) within valid adjacent runs and requires at least3adjacent differences, otherwise unknown.",
+    "Head rotations use radians; image-coordinate variance is not AU intensity, head angle or angular velocity.",
+    "There is no raw video in the audited cohort archives; direct video-model captions are unsupported by this preparation.",
+    "The original audio/video cover all selected response spans while text may stop at510tokens; no word-level time alignment is claimed without a separate verified aligner.",
+    "Unvoiced speech is not identical to silence. Between-span gaps can contain interviewer speech and are not automatically participant pauses.",
+    "Participant-relative, gaze and parent/history context are deferred and cannot enter the current five evidence profiles. A later participant-relative protocol must exclude masked QA and never pool different participants or clinical labels.",
+    "The script verifies storage readiness only. AU events, temporal trajectories, relative measurements and captions remain uncomputed until separately authorized execution."
+  ]
+}

@@ -1,33 +1,74 @@
-# Method to preprocessing and evaluation map
+# Method map
 
-Each row links a method step of the manuscript to the preprocessing it depends on, where it is evaluated, and what this repository provides. Coverage is deliberately narrow: only the score-to-multiplier arithmetic is implemented here.
+This page maps each stage of the method in *Jev-Guided Modality Weighting from Multimodal Observation Descriptions for Depression Detection* (manuscript version V2_8) to the code, protocol file, test, and result that correspond to it. Paths are relative to the repository root; links are relative to this file.
 
-| # | Method step (manuscript) | Preprocessing and inputs | Evaluation in the paper | In this repository |
-|---|---|---|---|---|
-| 1 | Map each interview to 85 question slots | Select one response per question; last valid response for repeats; follow-ups use the root question's position ID | All tables (shared by every configuration) | Described in `DATA_ACCESS.md` only |
-| 2 | Encode numerical features | RoBERTa first-token (768), eGeMAPSv02 (88), landmark statistics (272); zero inputs for empty slots | All tables | Described in `DATA_ACCESS.md` only |
-| 3 | Build Base observation records | Script fills text templates with question, transcript, named measurements and units, coverage, and interpretation limits; marks measurements low, typical, or high from the 25th and 75th percentiles of unaugmented training observations | Rows labelled Base | Not included |
-| 4 | Extend records | Audio: up to three first, middle, and last windows of 0.5 to 2.0 seconds of contiguous audio. Visual: action units and head pose over three equal portions of cumulative response time | Rows + Audio windows, + Visual bins, Combined; extension contrasts | Not included |
-| 5 | Jev assessment | `jev-1.13.0` without fine-tuning receives the record only (no raw audio or video, labels, or predictor outputs) | Rows labelled Response-specific Jev and the mean controls | Not included; the demo uses hand-written probabilities instead |
-| 6 | Score from criterion probabilities | Four ordered criteria indexed 0 to 3; score is the probability-weighted mean | Interpretability and relevance rows | **`demo/weighting.py`: `expected_score`** |
-| 7 | Eq. (1): scores to multipliers | Three scores per slot | Interpretability and relevance rows | **`demo/weighting.py`: `scores_to_multipliers`** |
-| 8 | Sufficiency gate and neutral fallback | Noul probability per source; threshold 0.5; ineligible responses; zero denominator | All Jev-derived rows | **`demo/weighting.py`: `gated_score_multipliers`, `gated_pairwise_multipliers`** |
-| 9 | Pairwise comparison | Each modality pair in both presentation orders | Rows Combined (pairwise); contrast Pairwise minus Relevance | **`demo/weighting.py`: `pairwise_multipliers`** (see assumptions) |
-| 10 | Global-mean and question-mean controls | Averages over eligible, unaugmented training responses; fewer than five examples falls back to the global mean | Global mean and Question mean rows; RQ2 contrasts | Described in `COMPARISONS.md` only |
-| 11 | Learned gate | Frozen RoBERTa vectors of the same records; 32-unit ReLU layer; 3 x softmax | Learned gate rows; Jev minus Learned gate contrast | Described in `COMPARISONS.md` only |
-| 12 | Apply weights at Location 1 or 2 | HiQuE-derived predictor without cross-modal attention; four-dimensional projection per modality | Base (query row) versus Base (final representation); placement contrast | Not included |
-| 13 | Pool and classify | Mean over all 85 slots including unanswered ones (no masking), dropout, linear layer, two-class softmax | All tables | Not included |
-| 14 | Training | Adam, learning rate 2e-4, 100 epochs, batch size eight, dropout 0.5; seeds 101, 211, 307, 401, 503 with shared initialization, augmentation masks, and batch order; earliest minimum-development-cross-entropy checkpoint | All tables | Not included |
-| 15 | Performance measures | Fixed threshold P(y=1) > 0.5; Macro-F1, positive-class recall, average precision; mean and sample SD over five separately evaluated models | `results/performance_en_V2_8_Codex.tex` | Table included verbatim |
-| 16 | Paired bootstrap contrasts | 10,000 within-class participant resamples shared across conditions and seeds | `results/contrasts_en_V2_8_Codex.tex` | Table included verbatim |
-| 17 | Weight-exchange diagnostic | 100 permutations x five seeds x 46 test participants per configuration and mode | `results/diagnostics_en_V2_8_Codex.tex` | Table included verbatim |
+Code directories:
 
-## Demo function reference
+- `development_v2` = [`../experiments/jev_router/development_v2/`](../experiments/jev_router/development_v2/)
+- `hique_v10` = [`../experiments/jev_router/hique_v10/`](../experiments/jev_router/hique_v10/)
+- `test_evaluation` = [`../experiments/jev_router/test_evaluation/`](../experiments/jev_router/test_evaluation/)
 
-| Function | Manuscript statement it implements |
+## Pipeline at a glance
+
+```
+interview response
+  -> observation records (text, audio, visual)        descriptors
+  -> Jev assessment per response and modality         judgments, evidence, cache
+  -> scores -> multipliers (Eq. 1, neutral fallback)   jev_adapter, cache_scores
+  -> multipliers applied at Location 1 or 2            placements, model
+  -> predictor training, five paired seeds             experiment, launch
+  -> evaluation, contrasts, diagnostics                evaluate, report
+```
+
+## Stage-by-stage map
+
+| # | Method stage | Manuscript | Code | Test or check | Result |
+|---|---|---|---|---|---|
+| 1 | Observation records: Base, + audio windows, + visual bins, Combined | Method; Experimental setup | [`development_v2/descriptors.py`](../experiments/jev_router/development_v2/descriptors.py), [`test_evaluation/descriptors.py`](../experiments/jev_router/test_evaluation/descriptors.py), [`test_evaluation/serialization.py`](../experiments/jev_router/test_evaluation/serialization.py), [`hique_v10/serialize.py`](../experiments/jev_router/hique_v10/serialize.py) | [`tests/test_jev_v2_descriptors.py`](../tests/test_jev_v2_descriptors.py) | Record-content rows of `tab:results` |
+| 2 | Jev assessment: interpretability scoring, relevance scoring, pairwise comparison; sufficiency (Noul) check | Subsection *What Jev Assesses and How Scores Become Weights* | [`development_v2/judgments.py`](../experiments/jev_router/development_v2/judgments.py), [`development_v2/evidence.py`](../experiments/jev_router/development_v2/evidence.py), [`development_v2/evidence_schema.json`](../experiments/jev_router/development_v2/evidence_schema.json), [`jev_contract_2026-10-10.json`](../experiments/jev_router/jev_contract_2026-10-10.json) | [`tests/test_jev_v2_judgments.py`](../tests/test_jev_v2_judgments.py) | Protocol rows of `tab:results` |
+| 3 | Caching of Jev outputs and scores | Experimental setup | [`development_v2/cache.py`](../experiments/jev_router/development_v2/cache.py), [`test_evaluation/cache.py`](../experiments/jev_router/test_evaluation/cache.py), [`hique_v10/cache_scores.py`](../experiments/jev_router/hique_v10/cache_scores.py), [`hique_v10/sidecar.py`](../experiments/jev_router/hique_v10/sidecar.py) | none in this repository | Caches are private artifacts |
+| 4 | Score to multiplier: Eq. (1), neutral fallback, pairwise allocation | Same subsection, Eq. (1) | [`hique_v10/jev_adapter.py`](../experiments/jev_router/hique_v10/jev_adapter.py); synthetic example in [`demo/weighting.py`](../demo/weighting.py) | [`tests/test_weighting.py`](../tests/test_weighting.py) | Case-study weights 1.34, 0.98, 0.68 |
+| 5 | Weighting location: Location 1 (query-slot attention row, block 2) or Location 2 (final representation) | Method | [`development_v2/placements.py`](../experiments/jev_router/development_v2/placements.py), [`hique_v10/model.py`](../experiments/jev_router/hique_v10/model.py) | [`development_v2/baseline_parity.py`](../experiments/jev_router/development_v2/baseline_parity.py) | Base (query row) and Base (final representation) rows of `tab:results` |
+| 6 | Predictor and its numerical inputs | Method; Experimental setup | [`hique_v10/model.py`](../experiments/jev_router/hique_v10/model.py); input-resolution study in [`prepare.py`](../experiments/hique/v10_input_resolution_study/prepare.py) and [`experiment.py`](../experiments/hique/v10_input_resolution_study/experiment.py) | [`hique_v10/verify_preflight.py`](../experiments/jev_router/hique_v10/verify_preflight.py) | No adjustment rows of `tab:results` |
+| 7 | Weighting conditions: No adjustment, Learned gate, Global mean, Question mean, Response-specific Jev | Experimental setup | [`development_v2/registry.py`](../experiments/jev_router/development_v2/registry.py), [`development_v2/inventory.py`](../experiments/jev_router/development_v2/inventory.py), [`development_v2/common.py`](../experiments/jev_router/development_v2/common.py) | none in this repository | Condition identifiers in [`COMPARISONS.md`](COMPARISONS.md) |
+| 8 | Training runs: 20 configurations, five paired seeds | Experimental setup | [`development_v2/experiment.py`](../experiments/jev_router/development_v2/experiment.py), [`development_v2/launch.py`](../experiments/jev_router/development_v2/launch.py), [`hique_v10/experiment.py`](../experiments/jev_router/hique_v10/experiment.py), [`hique_v10/launch.py`](../experiments/jev_router/hique_v10/launch.py) | Protocol files, below | Checkpoints are private artifacts |
+| 9 | Development evaluation | Results | [`development_v2/evaluate.py`](../experiments/jev_router/development_v2/evaluate.py), [`development_v2/report.py`](../experiments/jev_router/development_v2/report.py), [`hique_v10/evaluate.py`](../experiments/jev_router/hique_v10/evaluate.py) | none in this repository | Development columns of [`performance_en_V2_8_Codex.tex`](../results/performance_en_V2_8_Codex.tex) |
+| 10 | Test evaluation, paired contrasts, weight-exchange diagnostic | Results | [`test_evaluation/prepare.py`](../experiments/jev_router/test_evaluation/prepare.py), [`test_evaluation/evaluate.py`](../experiments/jev_router/test_evaluation/evaluate.py), [`test_evaluation/report.py`](../experiments/jev_router/test_evaluation/report.py), [`test_evaluation/launch.py`](../experiments/jev_router/test_evaluation/launch.py), [`test_evaluation/common.py`](../experiments/jev_router/test_evaluation/common.py) | none in this repository | [`public_summary.json`](../results/test_evaluation/public_summary.json), [`test_results_table.csv`](../results/test_evaluation/test_results_table.csv), [`contrasts_en_V2_8_Codex.tex`](../results/contrasts_en_V2_8_Codex.tex), [`diagnostics_en_V2_8_Codex.tex`](../results/diagnostics_en_V2_8_Codex.tex) |
+
+## Protocol files
+
+Each experiment directory carries the configuration it was run with.
+
+| Stage | Protocol file |
 |---|---|
-| `expected_score(probabilities)` | The score is the probability-weighted mean of the criterion indices 0 to 3 |
-| `scores_to_multipliers(scores)` | Eq. (1); multipliers sum to three for a positive denominator |
-| `gated_score_multipliers(scores, sufficiency, eligible)` | Any sufficiency probability below 0.5, an ineligible response, or a zero denominator gives unit multipliers |
-| `pairwise_multipliers(comparisons)` | Preference probability plus half of equal-relevance and insufficient-information probabilities, averaged over orders, summed over the two pairs |
-| `gated_pairwise_multipliers(comparisons, sufficiency, eligible)` | The same eligibility and sufficiency fallback applied to the pairwise protocol |
+| Development study | [`development_v2/protocol.json`](../experiments/jev_router/development_v2/protocol.json) |
+| Predictor with Jev adapter | [`hique_v10/protocol.json`](../experiments/jev_router/hique_v10/protocol.json) |
+| Test evaluation | [`test_evaluation/protocol.json`](../experiments/jev_router/test_evaluation/protocol.json) |
+| Jev interface | [`jev_contract_2026-10-10.json`](../experiments/jev_router/jev_contract_2026-10-10.json) |
+
+## Splits and evaluation
+
+| Item | Value |
+|---|---|
+| Dataset | DAIC-WOZ; see [`DATA_ACCESS.md`](DATA_ACCESS.md) |
+| Development participants | 32 |
+| Test participants | 46 |
+| Seeds | Five, paired across configurations |
+| Configurations | 20 (100 fits) |
+| Reported metrics | Macro-F1, recall, average precision (AP) |
+| Aggregation | Mean and sample standard deviation over seeds |
+| Contrasts | 11 exploratory differences in test Macro-F1 |
+| Intervals | 95% paired bootstrap; participants resampled within class 10,000 times; same resample for every condition and seed; no multiplicity adjustment |
+| Diagnostic | Weight vectors exchanged within a participant or across participants answering the same question; 100 permutations per seed, five seeds, 46 participants (23,000 repeated predictions per configuration and mode) |
+
+The average-weight controls (Global mean, Question mean) are computed from eligible, unaugmented training responses, including neutral fallbacks. Questions with fewer than five examples use the global mean.
+
+## What runs without private artifacts
+
+| Component | Runs here | Requirements |
+|---|---|---|
+| [`demo/weighting.py`](../demo/weighting.py) | Yes | Python 3, standard library |
+| [`tests/`](../tests/) | Yes | Python 3, `numpy` |
+| Experiment scripts under [`experiments/`](../experiments/) | No | DAIC-WOZ, Jev outputs, checkpoints, and the historical environment in [`requirements/`](../requirements/) |
+
+See [`LIMITATIONS_AND_PROVENANCE.md`](LIMITATIONS_AND_PROVENANCE.md) for the reasons.

@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "study_id": "hique_jev_paper_test_20261011",
+  "status": "user_authorized",
+  "authorization": "User requested all test evaluations needed for the paper and per-experiment results on 2026-10-11.",
+  "scope": "Frozen-checkpoint evaluation only; no model training, threshold tuning, renderer changes, condition selection, or inference on unavailable caption arms.",
+  "cohort": {
+    "source_test_count": 47,
+    "test_count": 46,
+    "positive_count": 14,
+    "negative_count": 32,
+    "exclusion": "Previously established missing interviewer-transcript exclusion; do not reuse obsolete ASR exclusion.",
+    "selected_qa_expected": 1798
+  },
+  "families": {
+    "hique_v10": [
+      "LAST"
+    ],
+    "jev_v1": [
+      "R0",
+      "RL_DESC",
+      "RJ_DESC",
+      "HJ_DESC",
+      "RJ_NUM"
+    ],
+    "jev_v2": [
+      "P_QUERY_UNIFORM",
+      "P_QUERY_GLOBAL_MEAN",
+      "P_QUERY_LEARNED",
+      "P_QUERY_JEV",
+      "P_FINAL_UNIFORM",
+      "P_FINAL_GLOBAL_MEAN",
+      "P_FINAL_LEARNED",
+      "P_FINAL_JEV",
+      "S_EA_LEARNED",
+      "S_EA_JEV",
+      "S_EV_LEARNED",
+      "S_EV_JEV",
+      "S_EAV_LEARNED",
+      "S_EAV_JEV",
+      "S_EAV_GLOBAL_MEAN",
+      "S_EAV_SLOT_MEAN",
+      "J_EAV_Q1",
+      "J_EAV_Q2",
+      "J_EAV_Q2_GLOBAL_MEAN",
+      "J_EAV_Q2_SLOT_MEAN"
+    ]
+  },
+  "seeds": [
+    101,
+    211,
+    307,
+    401,
+    503
+  ],
+  "expected_condition_count": 26,
+  "expected_checkpoint_count": 130,
+  "checkpoint_selection": "Existing first minimum dev categorical cross-entropy checkpoints; frozen before new test inference.",
+  "decision_threshold": 0.5,
+  "exact_tie_class": 0,
+  "dev_replay_max_absolute_error": 2e-07,
+  "provider": {
+    "transport": "typesafe",
+    "model": "jev-1.13.0",
+    "max_workers": 4,
+    "questions": "Reuse frozen Q0/Q1/Q2 byte-for-byte.",
+    "sets": [
+      "E0:Q0",
+      "NUM:Q0",
+      "EA:Q0",
+      "EV:Q0",
+      "EAV:Q0",
+      "EAV:Q1",
+      "EAV:Q2"
+    ],
+    "fallback": "Original neutral gain on ineligible/unassessable/invalid response; no resampling based on judgment."
+  },
+  "preprocessing": {
+    "selection": "V10 LAST from existing M10 events",
+    "backbone_features": "Frozen original A88,V272,T768 extraction; no feature scaler.",
+    "references": "Reuse original train-derived V1 reference_bins and V2 window_reference; no test fitting.",
+    "learned_gate": "Frozen RoBERTa 510-content-token block CLS pooling weighted by block lengths, as training.",
+    "static_gains": "Original training eligible QA gains only; slot minimum5 then global fallback."
+  },
+  "diagnostics": {
+    "jev_v1_conditions": [
+      "RJ_DESC"
+    ],
+    "jev_v2_conditions": [
+      "P_QUERY_JEV",
+      "P_FINAL_JEV",
+      "S_EA_JEV",
+      "S_EV_JEV",
+      "S_EAV_JEV",
+      "J_EAV_Q1",
+      "J_EAV_Q2"
+    ],
+    "modes": [
+      "QA",
+      "TOPIC"
+    ],
+    "repeats": 100,
+    "seed": 20261010,
+    "v1_shuffle_scope": "API-active slots",
+    "v2_shuffle_scope": "Common eligible slots including neutral fallback",
+    "layer_readouts": "V2 first shuffle and replacement probes, matching existing dev protocol."
+  },
+  "statistics": {
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20261010,
+    "unit": "class-stratified paired participants, same draws across conditions/seeds",
+    "aggregation": "mean and sample SD of five seed metrics, not ensemble",
+    "contrasts": "Existing available V1/V2 contrasts plus test QA-dynamic vs global/slot priors specified before test predictions; all exploratory, no selection of best test condition."
+  },
+  "unavailable_conditions": [
+    "C_LEARNED",
+    "C_JEV_Q2",
+    "C_GLOBAL_MEAN_Q2",
+    "C_SLOT_MEAN_Q2"
+  ],
+  "claim_boundary": "Official test has historical prediction and transcript-mapping exposure. This is additional fixed-model test evaluation, not a fresh independent holdout. Original caption primary contrast remains unevaluated.",
+  "publication": "Only aggregate results and code. Individual predictions, QA states, provider responses, identifiers, transcripts, labels, credentials stay private."
+}

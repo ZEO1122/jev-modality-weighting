@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying ICNGC 2026 manuscript when using this research code."
+title: "Jev-Guided Modality Weighting from Multimodal Observation Descriptions for Depression Detection"
+type: software
+authors:
+  - family-names: Chun
+    given-names: Je-Oh
+  - family-names: Lee
+    given-names: Sang-Woong

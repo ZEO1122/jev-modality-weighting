@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "decision_date": "2026-10-10",
+  "recorded_at_utc": "2026-10-10T04:48:26.688917+00:00",
+  "authority": "explicit user instruction",
+  "status": "confirmed_for_paper",
+  "baseline": "V10 LAST",
+  "performance_improvement_status": "closed_by_user",
+  "future_work_policy": "No additional performance-improvement experiments or tuning unless explicitly reopened by the user. Use existing frozen V10 LAST artifacts for paper writing.",
+  "supersedes": "Earlier suggestions to continue hierarchy/HAN performance improvement; original experiment records remain historical evidence.",
+  "baseline_output": "Data/runs/hique_v10_input_resolution_20261009/experiment",
+  "seeds": [
+    101,
+    211,
+    307,
+    401,
+    503
+  ],
+  "aggregation": "per-seed metric arithmetic mean and sample standard deviation (ddof=1); no seed selection or ensemble",
+  "checkpoint_selection": "existing first minimum dev categorical cross-entropy checkpoint per seed",
+  "training_runtime": {
+    "policies": [
+      "FIRST",
+      "LAST",
+      "SAME_ROOT_CONCAT",
+      "SAME_ROOT_MEAN"
+    ],
+    "seeds": [
+      101,
+      211,
+      307,
+      401,
+      503
+    ],
+    "epochs": 100,
+    "batch_size": 8,
+    "learning_rate": 0.0002,
+    "dropout": 0.5,
+    "position": "R",
+    "pair_aggregation": "concat",
+    "pair_self_attention": true,
+    "augmentation": "static original + 2 positive copies; 10/85 joint slots zero; positions retained",
+    "checkpoint": "minimum dev categorical cross entropy",
+    "selection": "highest five-seed mean dev Macro-F1; exact tie retains earlier policy order",
+    "std_ddof": 1,
+    "test_selection": false,
+    "test_evaluation": false,
+    "mean": "unweighted occurrence feature mean; zero missing V remains in denominator",
+    "concat": "concatenate participant answer waveforms/text within first root episode; visual selected-frame statistics",
+    "primary_policy": "first except LAST; same-root alternatives modify follow-up only",
+    "orphan_policy": "own-topic position fallback; never pool distinct unknown-root occurrences"
+  },
+  "evaluation": {
+    "split": "dev",
+    "participants": 32,
+    "train_participants": 107,
+    "v10_test_evaluated": false,
+    "selection_is_dev_tuned_exploratory_after_prior_test_exposure": true
+  },
+  "dev_table1": {
+    "macro_precision": {
+      "mean": 0.7349712445364619,
+      "sample_sd": 0.06985328531338243
+    },
+    "macro_recall": {
+      "mean": 0.70995670995671,
+      "sample_sd": 0.0712479679248173
+    },
+    "macro_f1": {
+      "mean": 0.7106804513316142,
+      "sample_sd": 0.0711003675129151
+    },
+    "weighted_precision": {
+      "mean": 0.7544405232448711,
+      "sample_sd": 0.0590802926268929
+    },
+    "weighted_recall": {
+      "mean": 0.75,
+      "sample_sd": 0.05846339666834283
+    },
+    "weighted_f1": {
+      "mean": 0.7428763174809686,
+      "sample_sd": 0.060904659989436255
+    },
+    "gmean": {
+      "mean": 0.6889518475277869,
+      "sample_sd": 0.09172399613330763
+    }
+  },
+  "runs": [
+    {
+      "seed": 101,
+      "best_epoch": 41,
+      "run_directory": "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed101",
+      "checkpoint": "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed101/best.weights.h5",
+      "dev_metrics": {
+        "macro_precision": 0.7703703703703704,
+        "macro_recall": 0.6580086580086579,
+        "macro_f1": 0.6666666666666667,
+        "weighted_precision": 0.7611111111111111,
+        "weighted_recall": 0.75,
+        "weighted_f1": 0.71875,
+        "gmean": 0.5884898863364997
+      }
+    },
+    {
+      "seed": 211,
+      "best_epoch": 37,
+      "run_directory": "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed211",
+      "checkpoint": "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed211/best.weights.h5",
+      "dev_metrics": {
+        "macro_precision": 0.6473429951690821,
+        "macro_recall": 0.6320346320346321,
+        "macro_f1": 0.6363636363636364,
+        "weighted_precision": 0.6760265700483091,
+        "weighted_recall": 0.6875,
+        "weighted_f1": 0.6789772727272727,
+        "gmean": 0.6066014902432798
+      }
+    },
+    {
+      "seed": 307,
+      "best_epoch": 46,
+      "run_directory": "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed307",
+      "checkpoint": "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed307/best.weights.h5",
+      "dev_metrics": {
+        "macro_precision": 0.7023809523809523,
+        "macro_recall": 0.7207792207792207,
+        "macro_f1": 0.7046153846153846,
+        "weighted_precision": 0.7433035714285714,
+        "weighted_recall": 0.71875,
+        "weighted_f1": 0.7248076923076923,
+        "gmean": 0.7207499701564473
+      }
+    },
+    {
+      "seed": 401,
+      "best_epoch": 87,
+      "run_directory": "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed401",
+      "checkpoint": "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed401/best.weights.h5",
+      "dev_metrics": {
+        "macro_precision": 0.8318181818181818,
+        "macro_recall": 0.8160173160173161,
+        "macro_f1": 0.8228128460686601,
+        "weighted_precision": 0.8417613636363637,
+        "weighted_recall": 0.84375,
+        "weighted_f1": 0.8418466223698782,
+        "gmean": 0.8111773283374345
+      }
+    },
+    {
+      "seed": 503,
+      "best_epoch": 39,
+      "run_directory": "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed503",
+      "checkpoint": "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed503/best.weights.h5",
+      "dev_metrics": {
+        "macro_precision": 0.722943722943723,
+        "macro_recall": 0.722943722943723,
+        "macro_f1": 0.722943722943723,
+        "weighted_precision": 0.75,
+        "weighted_recall": 0.75,
+        "weighted_f1": 0.75,
+        "gmean": 0.7177405625652734
+      }
+    }
+  ],
+  "frozen_config_sha256": "352518c109c666064bdea9975392b07af39e928b401d342f5f905b5f32b9e67c",
+  "frozen_baseline_artifact_sha256": {
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/frozen_config.json": "352518c109c666064bdea9975392b07af39e928b401d342f5f905b5f32b9e67c",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/segments_LAST.jsonl": "50b7012bbd17683a7568fae72f131f10570e6ec039cfea7d1504cdb13028f27c",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/features/LAST.npz": "ebe44ef0aca4ba8f3949b31a5fca64e50c9feb66125bdda242327a33f8383a49",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed101/best.weights.h5": "73b9329f1c850b86c5a6359cc2442e0756982b7ed66123223317d676522c4d74",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed101/dev_predictions.npz": "d4b8e8bd1a40c1f62a78fddd3a6dbeb879d13a788f3803933925f2ba3b2c9048",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed101/train_predictions.npz": "e202de8add9422ff52d9890e9a418d34f20a89ec228f6812131f2b49d52d5012",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed101/history.csv": "2d3476e38576129a0bf9f0595655da0b761e24a2fe8ac69b121f6be0655ba436",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed101/reload_proof.json": "bc9ffd7c398a94560f293fc1c033f2b88d8e1172a7eaf9b82d2f5a466eaa5321",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed101/complete.json": "8b5243b247f3ec6629e65575c6b36b84258fcb051a63529975da5d099b18d220",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed211/best.weights.h5": "333b2676a82637727b6e347b631da9a4f9dea068c51060e10041f44a3f14575e",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed211/dev_predictions.npz": "db84a260de08dd3df2af736b41689a76fa524094ebb4725d8a388b7452f0f76c",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed211/train_predictions.npz": "2a60bcd3f765f0255e678817e2da228f6541acb4dd4fbc86da18386894c1f480",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed211/history.csv": "0c379954938c0e7c266408af761eed1927e1ab810fb99afdc8ade6ed081595a3",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed211/reload_proof.json": "8fb0c74cc5f91bbd09f3c132a17206b3051cfa03e69d53f1e3c5f0d89f4dd305",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed211/complete.json": "0f47a23ec1470f4974bf56a5d738d24b91455776977a1ea33ab10ab195b9c8e8",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed307/best.weights.h5": "c5f881acc2f7014d1017e683ac540b37202ddf155de55ee43be94adb24e24986",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed307/dev_predictions.npz": "5414aff5d7c09414a30c30581469a4ad20a3b3db7d1cc835736af79240c819bb",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed307/train_predictions.npz": "3c79ffb4bceb984994c37247811ae59967c43a2f5b477d58968a3369847986d0",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed307/history.csv": "0f3f32734f95ef002b38c1eca97759bab2868c4a32c3263864f4e6dca6cc92e6",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed307/reload_proof.json": "c7aad877dfcd8a71cd54f0307c8991271a591119b573b5d50f42ca97f641f06c",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed307/complete.json": "7c49d86e7e57896ae2f32ae3d69b62713c3b8ff0e7ad67f8570d8926b212c5cc",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed401/best.weights.h5": "0b420dbcf4847ef45ff39238a98652d7bbadaddf348b9a4b0e77315effd3ee7c",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed401/dev_predictions.npz": "0dd33cdf1b74f5f9108f71f089401fb893e7adfd555de8677698359ac25cb672",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed401/train_predictions.npz": "f2447816d7050152c59b6c0af7345b531ad48365dc203b5d4d0b21689c01654c",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed401/history.csv": "a44524f7fcd730e92fcd46788bee39f20b621bf7cd7acc7e1486384a16db6936",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed401/reload_proof.json": "107bcd60cbeae84e27bc1d50cefd4503a7813bb78a71900f8aa8879884042a31",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed401/complete.json": "d8e5b0e6b838b0f35e6ecc0bfcb9a55e4c0b4d60461253a7a6b4cbb98211182e",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed503/best.weights.h5": "e710c490a8b2bfdcc8b17fa6bf9a465cc4eb29a1f111e86c053007e8d7ec36ad",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed503/dev_predictions.npz": "acabd8d0b8a5f4b26c34194b58550b4c2ddc53ae857b7646fbe1c6539d137b42",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed503/train_predictions.npz": "447bf101ee4146301e515d57ce126cfc3c9a1eb1a27887e1d4164db8d3b6b8a3",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed503/history.csv": "568788e62822d1fa4cf825615117cb6f54022ef17c079ab00ae22748f73cbd0f",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed503/reload_proof.json": "4e0052d95e9bcbccc5a4c0b9ebc189bbc783e964ce189680287c8029eda1bfa7",
+    "Data/runs/hique_v10_input_resolution_20261009/experiment/runs/LAST_seed503/complete.json": "0f352c715294d0120b67358cfdcb6a0389aba4d17a670afa5495d05537fcea09"
+  },
+  "preserved_v13_evidence_sha256": {
+    "Data/runs/hique_v13_hierarchy_20261010/completion.json": "1913a519808b33b7f346622718ba21137094aed74560eba5eb48d289e6d55342",
+    "Data/runs/hique_v13_hierarchy_20261010/decision.json": "6345f595ddcb9f3a1cbba7234aaf02f7779800b2d9ff2a2df43b45d6a508b66b",
+    "Data/runs/hique_v13_hierarchy_20261010/report_ko.txt": "070da7473acc2e13737b05fcb2c5f0db9cdb6c24044052e7353676797f65e62e",
+    "Data/runs/hique_v13_hierarchy_20261010/results.json": "d8f67f7222f69d9a08a8fedc972223f401b2d79751d395784e8e9a93f7811c09"
+  }
+}
