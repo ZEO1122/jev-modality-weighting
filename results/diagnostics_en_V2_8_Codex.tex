@@ -1,0 +1,30 @@
+\begin{table*}[!t]
+\centering
+\caption{Weight-exchange diagnostics in fixed models on the test set}
+\label{tab:diagnostics}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.27\textwidth}rrrrrr@{}}
+\hline
+Observation / assessment & \multicolumn{3}{c}{Within participant} & \multicolumn{3}{c}{Same question across participants} \\
+\cline{2-4}\cline{5-7}
+ & $\Delta$Macro-F1 & Mean $|\Delta p|$ & \shortstack{Prediction\\changes (\%)} & $\Delta$Macro-F1 & Mean $|\Delta p|$ & \shortstack{Prediction\\changes (\%)} \\
+\hline
+% source condition: P_QUERY_JEV
+Base (query row) & $-0.0009$ & $0.00132$ & $0.057$ & $-0.0028$ & $0.00221$ & $0.178$ \\
+% source condition: P_FINAL_JEV
+Base (final representation) & $-0.0032$ & $0.00231$ & $0.417$ & $-0.0016$ & $0.00341$ & $0.161$ \\
+% source condition: S_EA_JEV
++ Audio windows & $-0.0006$ & $0.00217$ & $0.178$ & $-0.0021$ & $0.00309$ & $1.139$ \\
+% source condition: S_EV_JEV
++ Visual bins & $-0.0010$ & $0.00240$ & $0.117$ & $-0.0006$ & $0.00331$ & $0.074$ \\
+% source condition: S_EAV_JEV
+Combined (interpretability) & $+0.0033$ & $0.00216$ & $0.352$ & $+0.0015$ & $0.00317$ & $0.243$ \\
+% source condition: J_EAV_Q1
+Combined (relevance) & $+0.0006$ & $0.00653$ & $1.730$ & $-0.0019$ & $0.00548$ & $1.191$ \\
+% source condition: J_EAV_Q2
+Combined (pairwise) & $+0.0035$ & $0.00536$ & $1.030$ & $+0.0046$ & $0.00497$ & $0.630$ \\
+\hline
+\end{tabular*}
+\end{table*}

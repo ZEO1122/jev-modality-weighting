@@ -1,0 +1,60 @@
+\begin{table*}[!t]
+\centering
+\caption{Development and test performance for 32 and 46 participants, respectively: mean $\pm$ sample SD over five paired seeds}
+\label{tab:results}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.17\textwidth}cccc@{}}
+\hline
+Description / Jev protocol & Weighting & Dev Macro-F1 $\uparrow$ & Test Macro-F1 $\uparrow$ & Test Recall $\uparrow$ & Test AP $\uparrow$ \\
+\hline
+% source condition: P_QUERY_UNIFORM
+Base (query row) & No adjustment & $0.6877\pm0.0655$ & $0.6649\pm0.0905$ & $0.5429\pm0.1083$ & $0.6195\pm0.0981$ \\
+% source condition: P_QUERY_LEARNED
+ & Learned gate & $0.7108\pm0.1113$ & $0.6465\pm0.0644$ & $0.4714\pm0.0639$ & $0.5689\pm0.0436$ \\
+% source condition: P_QUERY_GLOBAL_MEAN
+ & Global mean & $0.7117\pm0.0876$ & $0.6199\pm0.0709$ & $0.5286\pm0.1083$ & $0.5736\pm0.0794$ \\
+% source condition: P_QUERY_JEV
+ & Response-specific Jev & $0.7330\pm0.1073$ & $0.6869\pm0.0698$ & $0.5571\pm0.0598$ & $0.6065\pm0.0922$ \\
+\hline
+% source condition: P_FINAL_UNIFORM
+Base (final representation) & No adjustment & $0.6877\pm0.0655$ & $0.6649\pm0.0905$ & $0.5429\pm0.1083$ & $0.6195\pm0.0981$ \\
+% source condition: P_FINAL_LEARNED
+ & Learned gate & $0.7237\pm0.0513$ & $0.6297\pm0.0497$ & $0.5429\pm0.0814$ & $0.6650\pm0.0626$ \\
+% source condition: P_FINAL_GLOBAL_MEAN
+ & Global mean & $0.7049\pm0.0375$ & $0.6619\pm0.0737$ & $0.5714\pm0.0875$ & $0.6157\pm0.0842$ \\
+% source condition: P_FINAL_JEV
+ & Response-specific Jev & $0.7402\pm0.0342$ & $0.6549\pm0.0349$ & $0.5000\pm0.0714$ & $0.6175\pm0.0407$ \\
+\hline
+% source condition: S_EA_LEARNED
++ Audio windows & Learned gate & $0.7177\pm0.0304$ & $0.6640\pm0.0343$ & $0.5429\pm0.0391$ & $0.6530\pm0.0541$ \\
+% source condition: S_EA_JEV
+ & Response-specific Jev & $0.6674\pm0.0417$ & $0.6552\pm0.0412$ & $0.5143\pm0.0319$ & $0.6172\pm0.0574$ \\
+\hline
+% source condition: S_EV_LEARNED
++ Visual bins & Learned gate & $0.6993\pm0.0587$ & $0.6644\pm0.0451$ & $0.5286\pm0.0814$ & $0.6330\pm0.0560$ \\
+% source condition: S_EV_JEV
+ & Response-specific Jev & $0.6965\pm0.0920$ & $0.6431\pm0.0352$ & $0.5143\pm0.0598$ & $0.5622\pm0.0501$ \\
+\hline
+% source condition: S_EAV_LEARNED
+Combined (interpretability) & Learned gate & $0.6917\pm0.0363$ & $0.6711\pm0.0480$ & $0.5429\pm0.0814$ & $0.6293\pm0.1091$ \\
+% source condition: S_EAV_GLOBAL_MEAN
+ & Global mean & $0.7421\pm0.0906$ & $0.6810\pm0.0821$ & $0.6000\pm0.1195$ & $0.6300\pm0.1052$ \\
+% source condition: S_EAV_SLOT_MEAN
+ & Question mean & $0.7219\pm0.0536$ & $0.6443\pm0.0183$ & $0.5714\pm0.1010$ & $0.6215\pm0.0373$ \\
+% source condition: S_EAV_JEV
+ & Response-specific Jev & $0.7208\pm0.0567$ & $\mathbf{0.6928\pm0.0583}$ & $0.6000\pm0.0814$ & $0.6056\pm0.0654$ \\
+\hline
+% source condition: J_EAV_Q1
+Combined (relevance) & Response-specific Jev & $0.6818\pm0.0779$ & $0.6631\pm0.0622$ & $0.5000\pm0.0875$ & $0.5999\pm0.0778$ \\
+\hline
+% source condition: J_EAV_Q2_GLOBAL_MEAN
+Combined (pairwise) & Global mean & $0.7051\pm0.0201$ & $0.6793\pm0.0277$ & $0.5286\pm0.0814$ & $0.6134\pm0.0879$ \\
+% source condition: J_EAV_Q2_SLOT_MEAN
+ & Question mean & $0.7579\pm0.0452$ & $0.6611\pm0.0564$ & $0.5286\pm0.0814$ & $0.6063\pm0.0614$ \\
+% source condition: J_EAV_Q2
+ & Response-specific Jev & $0.7341\pm0.0651$ & $0.6548\pm0.0501$ & $0.5571\pm0.0782$ & $0.6095\pm0.0706$ \\
+\hline
+\end{tabular*}
+\end{table*}
