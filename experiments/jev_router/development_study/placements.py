@@ -10,7 +10,7 @@ import random
 
 import numpy as np
 
-from experiments.jev_router.hique_v10 import model as v1
+from experiments.jev_router.serialization_study import model as v1
 
 PLACEMENTS = ('query_row', 'source_value', 'final_representation')
 PRIMARY_PLACEMENT = 'final_representation'

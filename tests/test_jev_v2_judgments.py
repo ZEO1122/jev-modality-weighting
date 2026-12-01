@@ -6,7 +6,7 @@ import hashlib
 import unittest
 from unittest.mock import patch
 
-from experiments.jev_router.development_v2 import judgments as module
+from experiments.jev_router.development_study import judgments as module
 
 
 def fixture(protocol, choice='equal'):

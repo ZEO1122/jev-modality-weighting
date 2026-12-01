@@ -25,10 +25,10 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 DEFAULT_OUTPUT = ROOT / 'Data/runs/hique_jev_serialization_v1'
-BASELINE_MANIFEST = ROOT / 'experiments/hique/paper_baseline_2026-10-10.json'
-V10_SOURCE = ROOT / 'experiments/hique/v10_input_resolution_study/experiment.py'
-V10_SHA256 = '2152d2149c1c3240ef51feb41e87511a81c2707d9a6586318809c856199334f0'
-JEV_CONTRACT = ROOT / 'experiments/jev_router/jev_contract_2026-10-10.json'
+BASELINE_MANIFEST = ROOT / 'experiments/predictor/baseline_manifest.json'
+V10_SOURCE = ROOT / 'experiments/predictor/input_resolution_study/experiment.py'
+V10_SHA256 = '42a3a907791c240d94440420243c7ba31ae4a75f5bab29756bc266fdbdf813d5'
+JEV_CONTRACT = ROOT / 'experiments/jev_router/jev_interface_contract.json'
 GAIN_VALIDATION_POLICY = 'exact_or_two_decimal_interval_consistent_v1'
 CONDITIONS = ('R0', 'RL_DESC', 'RJ_DESC', 'HJ_DESC', 'RJ_NUM')
 SEEDS = (101, 211, 307, 401, 503)
@@ -468,7 +468,7 @@ def prepare(args):
         for variant, path in config['gains_npz'].items()
     }
     source_paths = list(HERE.glob('*.py')) + [V10_SOURCE, JEV_CONTRACT,
-        ROOT / 'experiments/hique/v9_interpretation_study/pipeline.ipynb']
+        ROOT / 'experiments/predictor/interpretation_study/pipeline.ipynb']
     if args.protocol:
         source_paths.append(Path(args.protocol).resolve())
     config['source_hashes'] = {str(path): digest(path) for path in source_paths}

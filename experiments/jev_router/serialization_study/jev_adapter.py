@@ -18,7 +18,7 @@ import urllib.error
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[3]
-CONTRACT = ROOT / 'experiments/jev_router/jev_contract_2026-10-10.json'
+CONTRACT = ROOT / 'experiments/jev_router/jev_interface_contract.json'
 PROVIDERS = {
     'typesafe': {'endpoint': 'https://api.typesafe.ai/v1/systemone',
                  'request_model': 'jev-1.13.0', 'response_model': 'jev-1.13.0'},

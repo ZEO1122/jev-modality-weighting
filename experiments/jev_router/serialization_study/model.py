@@ -18,7 +18,7 @@ import random
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
-V9_NOTEBOOK = ROOT / 'experiments/hique/v9_interpretation_study/pipeline.ipynb'
+V9_NOTEBOOK = ROOT / 'experiments/predictor/interpretation_study/pipeline.ipynb'
 V9_CODE_SHA256 = '71c41e91e0a3dacb095d94f07513e5d263eb34b92857aa7c2ea8271de1cd64d5'
 CONDITIONS = ('R0', 'RL_DESC', 'RJ_DESC', 'HJ_DESC', 'RJ_NUM', 'H_IDENTITY')
 INPUT_ORDER = ('A', 'V', 'T', 'position_ids', 'gains')

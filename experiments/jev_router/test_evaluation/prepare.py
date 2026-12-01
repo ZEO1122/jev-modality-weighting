@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from experiments.hique.v10_input_resolution_study import experiment as v10
+from experiments.predictor.input_resolution_study import experiment as v10
 from experiments.jev_router.test_evaluation.common import (
     OUTPUT, ROOT, V10_OUTPUT, WORKSPACE, canonical, digest, private_output,
     read_json, write_once,
@@ -25,7 +25,7 @@ from experiments.jev_router.test_evaluation.common import (
 DATA = WORKSPACE / 'Data/DAIC-WOZ'
 MAPPING_OUTPUT = V10_OUTPUT.parent
 HISTORICAL_PROTOCOL = WORKSPACE / 'Data/runs/hique_v9_test_20261009/protocol.json'
-BASELINE = ROOT / 'experiments/hique/paper_baseline_2026-10-10.json'
+BASELINE = ROOT / 'experiments/predictor/baseline_manifest.json'
 MODEL = WORKSPACE / '.tmp/hique_weights/roberta-base'
 EXPECTED_COUNT, EXPECTED_POSITIVE, EXPECTED_SLOTS = 46, 14, 1798
 

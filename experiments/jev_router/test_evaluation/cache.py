@@ -10,8 +10,8 @@ import threading
 
 import numpy as np
 
-from experiments.jev_router.development_v2 import cache as frozen
-from experiments.jev_router.development_v2 import judgments
+from experiments.jev_router.development_study import cache as frozen
+from experiments.jev_router.development_study import judgments
 from . import common
 
 ALLOWED_SETS = ('E0:Q0', 'NUM:Q0', 'EA:Q0', 'EV:Q0', 'EAV:Q0', 'EAV:Q1', 'EAV:Q2')

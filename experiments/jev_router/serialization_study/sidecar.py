@@ -19,7 +19,7 @@ from .serialize import (ANSWER_PREFIX, AUDIO_FIELDS, CONTENT_BUDGET, VERSION,
                         render_states)
 
 ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_BASELINE = ROOT / "experiments/hique/paper_baseline_2026-10-10.json"
+DEFAULT_BASELINE = ROOT / "experiments/predictor/baseline_manifest.json"
 DEFAULT_MODEL = ROOT / ".tmp/hique_weights/roberta-base"
 DEFAULT_OUTPUT = ROOT / "Data/runs/hique_jev_serialization_v1"
 

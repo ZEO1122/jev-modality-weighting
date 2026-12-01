@@ -9,9 +9,9 @@ import numpy as np
 
 from .common import OUTPUT, canonical, digest, private_output, read_json, write_json, write_once
 from .serialization import frozen_legacy, read_rows, require_snapshot, save_npz_once
-from ..development_v2.descriptors import REPRESENTATION, load_states
-from ..hique_v10.sidecar import load_tokenizer
-from ..hique_v10.serialize import ANSWER_PREFIX, CONTENT_BUDGET, pool_blocks
+from ..development_study.descriptors import REPRESENTATION, load_states
+from ..serialization_study.sidecar import load_tokenizer
+from ..serialization_study.serialize import ANSWER_PREFIX, CONTENT_BUDGET, pool_blocks
 
 
 def block_plan(rows, tokenizer, participant_ids):

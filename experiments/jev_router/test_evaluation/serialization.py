@@ -16,10 +16,10 @@ import numpy as np
 
 from .common import (OUTPUT, ROOT, V1_OUTPUT, V2_OUTPUT, V10_OUTPUT, WORKSPACE, canonical,
                      digest, private_output, read_json, write_json, write_once)
-from ..development_v2 import evidence
-from ..development_v2.cache import validate_state
-from ..hique_v10.sidecar import load_allowed_events, load_tokenizer, span_key, validate_slot
-from ..hique_v10.serialize import (ANSWER_PREFIX, CONTENT_BUDGET, common_eligibility,
+from ..development_study import evidence
+from ..development_study.cache import validate_state
+from ..serialization_study.sidecar import load_allowed_events, load_tokenizer, span_key, validate_slot
+from ..serialization_study.serialize import (ANSWER_PREFIX, CONTENT_BUDGET, common_eligibility,
                                   finite, named_audio, payload_hash, render_states)
 
 

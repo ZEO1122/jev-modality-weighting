@@ -1,18 +1,18 @@
 # Results
 
-Aggregate results of *Jev-Guided Modality Weighting from Multimodal Observation Descriptions for Depression Detection* (manuscript version V2_8). No participant-level data are included.
+Aggregate results for *Jev-Guided Modality Weighting from Multimodal Observation Descriptions for Depression Detection*. No participant-level data are included.
 
 ## Files
 
 | File | Format | Contents |
 |---|---|---|
-| [`test_evaluation/public_summary.json`](test_evaluation/public_summary.json) | JSON | Machine-readable summary of the test evaluation |
-| [`test_evaluation/test_results_table.csv`](test_evaluation/test_results_table.csv) | CSV | Machine-readable test results by configuration |
-| [`performance_en_V2_8_Codex.tex`](performance_en_V2_8_Codex.tex) | LaTeX | Table `tab:results`: development and test performance, 20 configurations |
-| [`contrasts_en_V2_8_Codex.tex`](contrasts_en_V2_8_Codex.tex) | LaTeX | Table `tab:contrasts`: 11 paired test Macro-F1 contrasts with bootstrap intervals |
-| [`diagnostics_en_V2_8_Codex.tex`](diagnostics_en_V2_8_Codex.tex) | LaTeX | Table `tab:diagnostics`: weight-exchange diagnostics |
+| [`test_evaluation/test_summary.json`](test_evaluation/test_summary.json) | JSON | Machine-readable summary of the test evaluation |
+| [`test_evaluation/test_results_by_condition.csv`](test_evaluation/test_results_by_condition.csv) | CSV | Machine-readable test results by configuration |
+| [Performance table](tables/performance_en.tex) | LaTeX | Table `tab:results`: development and test performance, 20 configurations |
+| [Paired-contrast table](tables/paired_contrasts_en.tex) | LaTeX | Table `tab:contrasts`: 11 paired test Macro-F1 contrasts with bootstrap intervals |
+| [Diagnostics table](tables/weight_exchange_diagnostics_en.tex) | LaTeX | Table `tab:diagnostics`: weight-exchange diagnostics |
 
-The machine-readable files were produced by [`../experiments/jev_router/test_evaluation/`](../experiments/jev_router/test_evaluation/) under [`protocol.json`](../experiments/jev_router/test_evaluation/protocol.json). The LaTeX files are the manuscript floats with their original filenames.
+The machine-readable files were produced by [`../experiments/jev_router/test_evaluation/`](../experiments/jev_router/test_evaluation/) under [`protocol.json`](../experiments/jev_router/test_evaluation/protocol.json).
 
 ## Evaluation setting
 
@@ -35,18 +35,18 @@ Test set, mean over five paired seeds, weighting location 2.
 | Learned gate, Combined records | `S_EAV_LEARNED` | 0.6711 | 0.6293 |
 | Response-specific Jev, Combined records, interpretability | `S_EAV_JEV` | 0.6928 | 0.6056 |
 
-Standard deviations over seeds and the remaining 17 configurations are in `performance_en_V2_8_Codex.tex` and `test_evaluation/test_results_table.csv`.
+Standard deviations over seeds and the remaining 17 configurations are in the [performance table](tables/performance_en.tex) and [`test_evaluation/test_results_by_condition.csv`](test_evaluation/test_results_by_condition.csv).
 
 ## Reading each table
 
-### `performance_en_V2_8_Codex.tex`
+### Performance table (`tab:results`)
 
 - Each row is one configuration; row groups follow record content and assessment protocol.
 - Entries are mean and sample standard deviation over five paired seeds.
 - The two No adjustment rows are identical because unit multipliers make Location 1 and Location 2 equivalent.
 - The highest mean test Macro-F1 (0.6928) belongs to Combined records with interpretability scoring and response-specific Jev weights. This advantage does not hold across metrics or configurations.
 
-### `contrasts_en_V2_8_Codex.tex`
+### Paired-contrast table (`tab:contrasts`)
 
 - Eleven exploratory differences in test Macro-F1.
 - Except for the placement contrast, each value is the first condition minus the second.
@@ -55,7 +55,7 @@ Standard deviations over seeds and the remaining 17 configurations are in `perfo
 - All 11 intervals include zero. They are not adjusted for multiple comparisons.
 - The contrast between the best Jev condition and No adjustment is not among the 11.
 
-### `diagnostics_en_V2_8_Codex.tex`
+### Diagnostics table (`tab:diagnostics`)
 
 - Covers the seven response-specific configurations.
 - Complete weight vectors are exchanged within a participant or across participants answering the same question, with the model and numerical inputs fixed.
@@ -77,4 +77,4 @@ The values printed by [`../demo/weighting.py`](../demo/weighting.py) come from h
 
 ## Regenerate the manuscript tables
 
-From the repository root, run `python3 scripts/rebuild_tables.py --output build/tables`. The renderer reads the [development aggregates](jev_v2/results_20_conditions.json) and [test aggregates](test_evaluation/public_summary.json) and writes English and Korean LaTeX tables.
+From the repository root, run `python3 scripts/rebuild_tables.py --output build/tables`. The renderer reads the [development aggregates](development/development_results.json) and [test aggregates](test_evaluation/test_summary.json) and writes English and Korean LaTeX tables.

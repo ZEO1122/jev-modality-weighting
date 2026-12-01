@@ -9,7 +9,7 @@ import numpy as np
 
 from . import placements
 from .common import OUTPUT, ROOT, V1_OUTPUT, digest, private_output, read_json, write_once
-from experiments.jev_router.hique_v10 import experiment as legacy
+from experiments.jev_router.serialization_study import experiment as legacy
 
 
 def verify(output=OUTPUT):
@@ -43,7 +43,7 @@ def verify(output=OUTPUT):
                                'argmax_equal': True, 'absolute_tolerance': 2e-7})
             del model
             tf.keras.backend.clear_session()
-    paths = ['experiments/jev_router/development_v2/' + name for name in
+    paths = ['experiments/jev_router/development_study/' + name for name in
              ('baseline_parity.py', 'placements.py', 'common.py')]
     result = {'status': 'passed', 'reference': 'v1 saved R0 no-cross checkpoints and train/dev predictions',
               'proofs': proofs, 'artifact_hashes': artifacts,

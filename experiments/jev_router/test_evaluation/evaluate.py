@@ -14,13 +14,13 @@ from pathlib import Path
 
 import numpy as np
 
-from experiments.jev_router.hique_v10 import evaluate as metrics_api
-from experiments.jev_router.hique_v10 import experiment as v1
-from experiments.jev_router.hique_v10 import model as v1_model
-from experiments.jev_router.development_v2 import evaluate as v2_evaluation
-from experiments.jev_router.development_v2 import experiment as v2
-from experiments.jev_router.development_v2 import cache as frozen_cache
-from experiments.jev_router.development_v2 import registry
+from experiments.jev_router.serialization_study import evaluate as metrics_api
+from experiments.jev_router.serialization_study import experiment as v1
+from experiments.jev_router.serialization_study import model as v1_model
+from experiments.jev_router.development_study import evaluate as v2_evaluation
+from experiments.jev_router.development_study import experiment as v2
+from experiments.jev_router.development_study import cache as frozen_cache
+from experiments.jev_router.development_study import registry
 from . import common
 
 PARITY_TOLERANCE = 2e-7

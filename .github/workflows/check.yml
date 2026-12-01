@@ -12,7 +12,7 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install numpy
       - run: python -m unittest discover -s tests -v
-      - run: python -c 'from experiments.jev_router.hique_v10.model import source_definition; source_definition()'
+      - run: python -c 'from experiments.jev_router.serialization_study.model import source_definition; source_definition()'
       - run: |
           python scripts/rebuild_tables.py --output "$RUNNER_TEMP/tables"
-          for table in results/*.tex; do cmp "$table" "$RUNNER_TEMP/tables/${table##*/}"; done
+          for table in results/tables/*.tex; do cmp "$table" "$RUNNER_TEMP/tables/${table##*/}"; done

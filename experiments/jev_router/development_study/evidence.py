@@ -23,16 +23,23 @@ import numpy as np
 
 from .common import ROOT, OUTPUT, V1_OUTPUT, HERE, canonical, digest, read_json, write_json, private_output
 from .inventory import AU_INTENSITY, AU_PRESENCE
-from ..hique_v10.serialize import AUDIO_FIELDS
+from ..serialization_study.serialize import AUDIO_FIELDS
 
 VERSION = "v2_temporal_evidence_1"
 RENDER_VERSION = "v2_flat_compact_events_2"
-EVIDENCE_SOURCE_KEY = "experiments/jev_router/development_v2/evidence.py"
+EVIDENCE_SOURCE_KEY = "experiments/jev_router/development_study/evidence.py"
 PORTABLE_SOURCE_KEYS = (
     EVIDENCE_SOURCE_KEY,
-    "experiments/jev_router/development_v2/protocol.json",
-    "experiments/hique/paper_baseline_2026-10-10.json",
+    "experiments/jev_router/development_study/protocol.json",
+    "experiments/predictor/baseline_manifest.json",
 )
+# Private manifests written before the repository layout was renamed record
+# these source paths; they resolve to the same portable keys.
+PREVIOUS_SOURCE_KEYS = {
+    "experiments/jev_router/development_v2/evidence.py": EVIDENCE_SOURCE_KEY,
+    "experiments/jev_router/development_v2/protocol.json": PORTABLE_SOURCE_KEYS[1],
+    "experiments/hique/paper_baseline_2026-10-10.json": PORTABLE_SOURCE_KEYS[2],
+}
 # The completed first ORX extraction used these exact bytes. Compatibility is
 # restricted to source-key relocation/rendering; numerical AST must also match.
 LEGACY_EVIDENCE_SHA256 = "bc4a7018eb525c4e99d350fa51916c0c17128481cf76252986fd877d2a1abc19"
@@ -54,6 +61,9 @@ def portable_source_key(path):
     value = str(path)
     for relative in PORTABLE_SOURCE_KEYS:
         if value == relative or value.endswith("/" + relative):
+            return relative
+    for previous, relative in PREVIOUS_SOURCE_KEYS.items():
+        if value == previous or value.endswith("/" + previous):
             return relative
     return str(Path(value).resolve())
 
@@ -317,7 +327,7 @@ def load_sources():
     for key in ("records", "eligible", "reference"):
         if digest(manifest[key + "_path"]) != manifest[key + "_sha256"]:
             raise ValueError("Frozen V1 sidecar integrity mismatch")
-    baseline_path = ROOT / "experiments/hique/paper_baseline_2026-10-10.json"
+    baseline_path = ROOT / "experiments/predictor/baseline_manifest.json"
     baseline = read_json(baseline_path)
     base = ROOT / baseline["baseline_output"]
     segments_path = base / "segments_LAST.jsonl"
@@ -602,7 +612,7 @@ def render_state(profile, legacy, audio=None, visual=None, references=None, slot
 
 
 def _tokenizer(manifest):
-    from ..hique_v10.sidecar import load_tokenizer
+    from ..serialization_study.sidecar import load_tokenizer
     return load_tokenizer(ROOT / ".tmp/hique_weights/roberta-base", manifest["model_files"])[0]
 
 

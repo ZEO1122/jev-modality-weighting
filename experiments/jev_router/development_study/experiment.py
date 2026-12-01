@@ -18,8 +18,8 @@ import time
 
 import numpy as np
 
-from experiments.jev_router.hique_v10 import experiment as legacy
-from experiments.jev_router.hique_v10 import evaluate as legacy_evaluation
+from experiments.jev_router.serialization_study import experiment as legacy
+from experiments.jev_router.serialization_study import evaluate as legacy_evaluation
 from . import common, judgments, placements, registry
 
 ROOT, HERE, OUTPUT, V1_OUTPUT = common.ROOT, common.HERE, common.OUTPUT, common.V1_OUTPUT
@@ -150,7 +150,7 @@ def validate_judgments(output, profile, question_set, state_binding, data, eligi
             or meta.get('questions_sha256') != expected_questions['questions_sha256']
             or meta.get('response_validation_version') != judgments.VERSION
             or meta.get('judgments_source_sha256') != digest(HERE / 'judgments.py')
-            or meta.get('transport_source_sha256') != digest(ROOT / 'experiments/jev_router/hique_v10/jev_adapter.py')
+            or meta.get('transport_source_sha256') != digest(ROOT / 'experiments/jev_router/serialization_study/jev_adapter.py')
             or meta.get('npz_sha256') != digest(path)):
         raise ValueError('Judgment provenance/questions/provider/hash differs')
     saved = archive(path)
@@ -304,7 +304,7 @@ def validate_baseline_parity(output):
             raise ValueError('Saved baseline parity numerical/participant invariant failed')
         maximum = max(maximum, float(error))
     source_hashes = report.get('source_hashes', {})
-    required_sources = {'experiments/jev_router/development_v2/' + name
+    required_sources = {'experiments/jev_router/development_study/' + name
                         for name in ('baseline_parity.py', 'placements.py', 'common.py')}
     if not required_sources.issubset(source_hashes):
         raise ValueError('Saved baseline parity source bindings are incomplete')
@@ -366,7 +366,7 @@ def prepare(output, condition):
     baseline_parity = validate_baseline_parity(output)
     protocol = read_json(HERE / 'protocol.json')
     registry.validate(protocol)
-    baseline_manifest_path = ROOT / 'experiments/hique/paper_baseline_2026-10-10.json'
+    baseline_manifest_path = ROOT / 'experiments/predictor/baseline_manifest.json'
     baseline = read_json(baseline_manifest_path)
     for relative, expected in baseline['frozen_baseline_artifact_sha256'].items():
         if digest(ROOT / relative) != expected:
@@ -415,7 +415,7 @@ def prepare(output, condition):
     config['versions'] = {'python': platform.python_version(), **ns['library_versions']()}
     config['runtime_environment'] = {key: os.environ.get(key) for key in
         ('CUDA_VISIBLE_DEVICES', 'TF_NUM_INTRAOP_THREADS', 'TF_NUM_INTEROP_THREADS', 'OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS')}
-    sources = ['experiments/jev_router/development_v2/' + name for name in
+    sources = ['experiments/jev_router/development_study/' + name for name in
         ('experiment.py', 'evaluate.py', 'placements.py', 'registry.py', 'common.py', 'judgments.py', '__init__.py')]
     # Future evidence/caption implementation files are intentionally not bound.
     sources += list(protocol['protected_sources'])

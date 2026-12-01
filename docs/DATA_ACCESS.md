@@ -1,16 +1,16 @@
 # Data access, participant splits, and inputs
 
-Everything on this page summarizes the Experimental Setup section of the manuscript. This repository contains no interview data, no features, no labels, and no Jev outputs.
+This repository contains no interview data, no features, no labels, and no Jev outputs.
 
 ## Dataset
 
 - **Corpus:** DAIC-WOZ, which provides recorded interviews, response transcripts, and nonverbal measurements for depression research.
-- **Access:** DAIC-WOZ is not redistributed here. Request it from its official distributor and follow its data use terms. The manuscript cites the corpus papers and the official documentation as its sources.
+- **Access:** DAIC-WOZ is not redistributed here. Request it through the [USC DAIC-WOZ project](https://dcapswoz.ict.usc.edu/) and follow its data use terms. The manuscript cites the corpus papers and the official documentation as its sources.
 - **Label:** the supplied participant-level binary PHQ-8 screening label. There is one label per participant, not one per response. These are screening labels, not clinical diagnoses.
 
 ## Participant splits
 
-The official training, development, and test splits are used. Counts after exclusions, as reported in the manuscript:
+The official training, development, and test splits are used. Counts after exclusions:
 
 | Split | Participants | Positive labels |
 |---|---|---|
@@ -18,7 +18,7 @@ The official training, development, and test splits are used. Counts after exclu
 | Development | 32 | 11 |
 | Test | 46 | 14 |
 
-Exclusions reported in the manuscript:
+Exclusions:
 
 - one unreadable development archive;
 - transcripts without interviewer turns from two development participants and one test participant.
@@ -51,8 +51,6 @@ A response is eligible when it has a question, all three modalities, and an obse
 - Masked slots use unit multipliers, and zero gate-description vectors and eligibility.
 - Development and test are not augmented.
 
-## What you need to redo the experiments
+## Requirements for rerunning the experiments
 
 The study implementation is in [experiments](../experiments/). A participant-level rerun requires approved DAIC-WOZ access, prepared features, compatible Jev outputs or authorized service access, and the historical software environment. The frozen-model evaluation also requires the original checkpoints.
-
-Request access through the [USC DAIC-WOZ project](https://dcapswoz.ict.usc.edu/).

@@ -1,6 +1,6 @@
 # Comparisons
 
-This page summarizes the comparison design described in the manuscript. The values themselves are in `results/performance_en_V2_8_Codex.tex` and `results/contrasts_en_V2_8_Codex.tex`.
+The comparison design of the study. The values are in the [performance table](../results/tables/performance_en.tex) and the [paired-contrast table](../results/tables/paired_contrasts_en.tex).
 
 ## Research questions
 
@@ -9,7 +9,7 @@ This page summarizes the comparison design described in the manuscript. The valu
 
 ## Weighting conditions
 
-| Condition | What supplies the multipliers | Notes from the manuscript |
+| Condition | What supplies the multipliers | Notes |
 |---|---|---|
 | No adjustment | None (unit multipliers) | Tests the predictor alone |
 | Learned gate | A gate trained jointly with the predictor | Pools frozen RoBERTa first-token vectors from 510-token record blocks by content length, then a 32-unit ReLU layer and three logits give 3 x softmax weights. Uses no Jev outputs. Matches input information, not model capacity or pretraining |
@@ -29,7 +29,7 @@ Defaults are Location 2 and interpretability scoring. Question-mean controls use
 
 ## The 20 configurations
 
-Row labels and source-condition identifiers are taken from the table file.
+Row labels and source-condition identifiers follow the performance table.
 
 | Table group | Location | Weighting | Source condition |
 |---|---|---|---|
@@ -54,11 +54,11 @@ Row labels and source-condition identifiers are taken from the table file.
 | Combined (pairwise) | 2 | Question mean | `J_EAV_Q2_SLOT_MEAN` |
 | Combined (pairwise) | 2 | Response-specific Jev | `J_EAV_Q2` |
 
-Twenty configurations times five paired seeds give the 100 fits mentioned in the manuscript.
+Twenty configurations times five paired seeds give 100 fits.
 
 ## Paired contrasts
 
-`results/contrasts_en_V2_8_Codex.tex` reports 11 exploratory differences in test Macro-F1.
+The [paired-contrast table](../results/tables/paired_contrasts_en.tex) reports 11 exploratory differences in test Macro-F1.
 
 - Except for the placement contrast, each value subtracts the second condition from the first.
 - The placement contrast uses Base records: Jev minus learned gate at each location, then the Location 1 difference subtracted from the Location 2 difference.
@@ -69,4 +69,4 @@ Twenty configurations times five paired seeds give the 100 fits mentioned in the
 
 ## Weight-exchange diagnostic
 
-`results/diagnostics_en_V2_8_Codex.tex` covers the seven response-specific configurations. Complete weight vectors are exchanged within a participant or across participants answering the same question, with the model and numerical inputs fixed. Each configuration and mode uses 100 permutations for each of five seeds and all 46 test participants (23,000 repeated predictions). Reported are exchanged-minus-original Macro-F1, mean absolute change in the positive-class probability, and the percentage of predictions whose binary decision changes.
+The [diagnostics table](../results/tables/weight_exchange_diagnostics_en.tex) covers the seven response-specific configurations. Complete weight vectors are exchanged within a participant or across participants answering the same question, with the model and numerical inputs fixed. Each configuration and mode uses 100 permutations for each of five seeds and all 46 test participants (23,000 repeated predictions). Reported are exchanged-minus-original Macro-F1, mean absolute change in the positive-class probability, and the percentage of predictions whose binary decision changes.

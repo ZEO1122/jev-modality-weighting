@@ -1,7 +1,7 @@
 """Paths and artifact helpers for the separately authorized test extension."""
 from pathlib import Path
 
-from experiments.jev_router.development_v2.common import (
+from experiments.jev_router.development_study.common import (
     canonical, digest, file_binding, private_output, read_json, write_json, write_once,
 )
 

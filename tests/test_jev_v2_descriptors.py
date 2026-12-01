@@ -6,8 +6,8 @@ import unittest
 
 import numpy as np
 
-from experiments.jev_router.development_v2 import descriptors
-from experiments.jev_router.development_v2.common import digest
+from experiments.jev_router.development_study import descriptors
+from experiments.jev_router.development_study.common import digest
 
 
 class DescriptorStateTests(unittest.TestCase):

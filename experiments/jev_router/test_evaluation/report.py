@@ -348,9 +348,9 @@ def report(output=OUTPUT, dev_root=DEV_ROOT):
     sources = {'test_results': digest(source), 'report_source': digest(__file__),
                **{'dev_' + family: digest(path) for family, path in dev_paths.items()}}
     result = public_summary(read_json(source), {family: read_json(path) for family, path in dev_paths.items()}, sources)
-    write_once(destination / 'public_summary.json', result)
+    write_once(destination / 'test_summary.json', result)
     text_once(destination / 'test_results_notes_ko.txt', korean_notes(result))
-    text_once(destination / 'test_results_table.csv', csv_table(result))
+    text_once(destination / 'test_results_by_condition.csv', csv_table(result))
     return result
 
 

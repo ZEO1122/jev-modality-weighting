@@ -1,14 +1,14 @@
 # Limitations and provenance
 
-This page states what the study and this repository do and do not support, and where each artifact comes from. The basis throughout is manuscript version V2_8 of *Jev-Guided Modality Weighting from Multimodal Observation Descriptions for Depression Detection* (Je-Oh Chun and Sang-Woong Lee, Gachon University; ICNGC 2026 manuscript).
+Limitations of the study *Jev-Guided Modality Weighting from Multimodal Observation Descriptions for Depression Detection* (Je-Oh Chun and Sang-Woong Lee, Gachon University; ICNGC 2026 manuscript) and of this repository, and the origin of the released artifacts.
 
 ## Limitations of the study
 
 - **Small evaluation sets.** 32 development and 46 test participants. Differences of a few hundredths in Macro-F1 correspond to very few participants.
-- **Exploratory contrasts.** The 11 paired contrasts in [`contrasts_en_V2_8_Codex.tex`](../results/contrasts_en_V2_8_Codex.tex) are exploratory. All 11 bootstrap intervals include zero and none is adjusted for multiple comparisons.
+- **Exploratory contrasts.** The 11 paired contrasts in the [paired-contrast table](../results/tables/paired_contrasts_en.tex) are exploratory. All 11 bootstrap intervals include zero and none is adjusted for multiple comparisons.
 - **Missing direct contrast.** The comparison between the best Jev condition and No adjustment is not among the 11 contrasts.
 - **Inconsistent advantage.** The Jev condition with the highest mean test Macro-F1 (0.6928) has lower test AP (0.6056) than No adjustment (0.6195) and the corresponding learned gate (0.6293).
-- **Small effect of response-specific weights on fitted models.** Exchanging weight vectors changes mean Macro-F1 by at most 0.0046 in absolute value, and the largest decision-change rate is about 1.73% ([`diagnostics_en_V2_8_Codex.tex`](../results/diagnostics_en_V2_8_Codex.tex)).
+- **Small effect of response-specific weights on fitted models.** Exchanging weight vectors changes mean Macro-F1 by at most 0.0046 in absolute value, and the largest decision-change rate is about 1.73% ([diagnostics table](../results/tables/weight_exchange_diagnostics_en.tex)).
 - **Single dataset.** All experiments use DAIC-WOZ. Generalization to other interview protocols, languages, or populations was not tested.
 - **Screening labels.** Labels come from a screening questionnaire and are not clinical diagnoses. The models are not diagnostic tools.
 - **One Jev version.** Weights come from `jev-1.13.0` without fine-tuning. Other versions may give different assessments.
@@ -44,16 +44,9 @@ The following are required by the experiment scripts and are not included:
 
 Paths and identifiers in the experiment code refer to the original storage layout and will not resolve elsewhere.
 
-### No turnkey reproduction
+### Repeating the experiments
 
-The released aggregates regenerate the manuscript tables. Recomputing those aggregates from interviews would require DAIC-WOZ access, regeneration of the records and Jev outputs with the same Jev version and the interface in [`jev_contract_2026-10-10.json`](../experiments/jev_router/jev_contract_2026-10-10.json), a compatible environment, and retraining of all configurations. Results of such a rerun may differ from those reported.
-
-### What can be verified here
-
-- The experiment code and protocol files as used ([`METHOD_MAP.md`](METHOD_MAP.md)).
-- Aggregate results: [`public_summary.json`](../results/test_evaluation/public_summary.json), [`test_results_table.csv`](../results/test_evaluation/test_results_table.csv), and the three manuscript tables.
-- The unit tests in [`tests/`](../tests/) (Python 3 and `numpy`).
-- The arithmetic of the score-to-multiplier conversion through [`demo/weighting.py`](../demo/weighting.py) (Python 3, standard library).
+The released aggregates regenerate the manuscript tables. Recomputing those aggregates from interviews would require DAIC-WOZ access, regeneration of the records and Jev outputs with the same Jev version and the interface in [`jev_interface_contract.json`](../experiments/jev_router/jev_interface_contract.json), a compatible environment, and retraining of all configurations. Results of such a rerun may differ from those reported.
 
 ## Scope of the synthetic example
 
@@ -69,21 +62,10 @@ It is independent of the experiment code and its outputs are not experimental re
 
 ## Provenance
 
-| Artifact | Origin |
-|---|---|
-| [`experiments/jev_router/development_v2/`](../experiments/jev_router/development_v2/) | Development-stage experiment code and protocol, as run |
-| [`experiments/jev_router/hique_v10/`](../experiments/jev_router/hique_v10/) | Predictor, Jev adapter, and training code and protocol, as run |
-| [`experiments/jev_router/test_evaluation/`](../experiments/jev_router/test_evaluation/) | Test-stage evaluation code and protocol, as run |
-| [`experiments/jev_router/jev_contract_2026-10-10.json`](../experiments/jev_router/jev_contract_2026-10-10.json) | Jev interface contract used by the experiments |
-| [`experiments/hique/v10_input_resolution_study/`](../experiments/hique/v10_input_resolution_study/) | Input-resolution study code, as run |
-| [`results/test_evaluation/public_summary.json`](../results/test_evaluation/public_summary.json), [`test_results_table.csv`](../results/test_evaluation/test_results_table.csv) | Output of the test evaluation |
-| [`results/performance_en_V2_8_Codex.tex`](../results/performance_en_V2_8_Codex.tex), [`contrasts_en_V2_8_Codex.tex`](../results/contrasts_en_V2_8_Codex.tex), [`diagnostics_en_V2_8_Codex.tex`](../results/diagnostics_en_V2_8_Codex.tex) | English LaTeX floats of manuscript version V2_8, original filenames, unmodified |
-| [`assets/framework.png`](../assets/framework.png) | Framework figure of the manuscript |
-| [`demo/weighting.py`](../demo/weighting.py), [`tests/test_weighting.py`](../tests/test_weighting.py) | Written for this repository |
-| [`tests/test_jev_v2_descriptors.py`](../tests/test_jev_v2_descriptors.py), [`tests/test_jev_v2_judgments.py`](../tests/test_jev_v2_judgments.py) | Unit tests of the development-stage code |
-| [`requirements/`](../requirements/) | Records of the historical environment |
-| [`METHOD_MAP.md`](METHOD_MAP.md), [`COMPARISONS.md`](COMPARISONS.md), [`DATA_ACCESS.md`](DATA_ACCESS.md), this file | Written from the method, experimental-setup, and results sections of manuscript version V2_8 |
+- The code and protocol files under [`experiments/`](../experiments/) are published as run, including the Jev interface contract [`jev_interface_contract.json`](../experiments/jev_router/jev_interface_contract.json).
+- [`test_summary.json`](../results/test_evaluation/test_summary.json) and [`test_results_by_condition.csv`](../results/test_evaluation/test_results_by_condition.csv) are output of the test evaluation.
+- The [performance](../results/tables/performance_en.tex), [paired-contrast](../results/tables/paired_contrasts_en.tex), and [diagnostics](../results/tables/weight_exchange_diagnostics_en.tex) tables are the English LaTeX floats of the manuscript.
+- [`assets/framework.png`](../assets/framework.png) is the framework figure of the manuscript.
+- [`demo/weighting.py`](../demo/weighting.py) and [`tests/test_weighting.py`](../tests/test_weighting.py) were written for this repository. [`tests/test_jev_v2_descriptors.py`](../tests/test_jev_v2_descriptors.py) and [`tests/test_jev_v2_judgments.py`](../tests/test_jev_v2_judgments.py) are unit tests of the development-stage code.
 
-## Bibliographic status
-
-The work is an ICNGC 2026 manuscript. No license has been specified. DAIC-WOZ and Jev are governed by their own terms.
+The original private runs bind checkpoints and inputs to source-file hashes. Use the original run snapshot to validate those artifacts. The released aggregate files retain their original condition identifiers and source hashes.

@@ -29,7 +29,7 @@ def main():
         'TF_NUM_INTRAOP_THREADS': '2', 'TF_NUM_INTEROP_THREADS': '2',
         'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '1', 'TF_CPP_MIN_LOG_LEVEL': '2',
         'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1'})
-    module_prefix = 'experiments.jev_router.hique_v10.'
+    module_prefix = 'experiments.jev_router.serialization_study.'
     stage = selection['stage']
     print(json.dumps({'event': 'jev_study_stage', 'stage': stage, 'snapshot': str(SNAPSHOT)}), flush=True)
     if stage == 'pilot':

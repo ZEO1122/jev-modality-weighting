@@ -16,7 +16,7 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[3]
-BASELINE = Path("experiments/hique/paper_baseline_2026-10-10.json")
+BASELINE = Path("experiments/predictor/baseline_manifest.json")
 EXPECTED_COHORT = {"train": 107, "dev": 32}
 META_COLUMNS = ("frame", "timestamp", "confidence", "success")
 AU_INTENSITY = tuple("AU" + value + "_r" for value in

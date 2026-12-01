@@ -33,7 +33,7 @@ def main():
                 'OMP_NUM_THREADS': '2', 'OPENBLAS_NUM_THREADS': '1',
                 'TF_CPP_MIN_LOG_LEVEL': '2', 'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1',
                 'TOKENIZERS_PARALLELISM': 'false'})
-    prefix = 'experiments.jev_router.development_v2.'
+    prefix = 'experiments.jev_router.development_study.'
 
     def run(module, args, python=HIQUE):
         child_env = env.copy()

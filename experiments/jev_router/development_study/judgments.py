@@ -11,7 +11,7 @@ import hashlib
 import json
 import math
 
-from experiments.jev_router.hique_v10 import jev_adapter as v1
+from experiments.jev_router.serialization_study import jev_adapter as v1
 
 PROTOCOLS = ('Q0', 'Q1', 'Q2')
 MODEL = 'jev-1.13.0'

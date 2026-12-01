@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render bilingual V2_8_Codex tables from frozen development and test evaluation aggregates.
+"""Render bilingual manuscript tables from frozen development and test evaluation aggregates.
 
 No training, inference, participant-level processing, or new statistical analysis.
 Table definitions and evaluation details are provided in the manuscript body.
@@ -211,8 +211,8 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    dev_payload = json.loads((RESULTS / "jev_v2/results_20_conditions.json").read_text())
-    test_payload = json.loads((RESULTS / "test_evaluation/public_summary.json").read_text())
+    dev_payload = json.loads((RESULTS / "development/development_results.json").read_text())
+    test_payload = json.loads((RESULTS / "test_evaluation/test_summary.json").read_text())
 
     dev_conds = {row["condition"]: row for row in dev_payload["conditions"]}
     test_conds = {row["condition_id"]: row for row in test_payload["conditions"]}
@@ -227,14 +227,14 @@ def main():
                             tc["dev_macro_f1"]["mean"], abs_tol=1e-12)
 
     for lang in ("en", "ko"):
-        (args.output / f"performance_{lang}_V2_8_Codex.tex").write_text(
+        (args.output / f"performance_{lang}.tex").write_text(
             performance_table(dev_conds, test_conds, lang), encoding="utf-8")
-        (args.output / f"contrasts_{lang}_V2_8_Codex.tex").write_text(
+        (args.output / f"paired_contrasts_{lang}.tex").write_text(
             contrasts_table(test_contrasts, lang), encoding="utf-8")
-        (args.output / f"diagnostics_{lang}_V2_8_Codex.tex").write_text(
+        (args.output / f"weight_exchange_diagnostics_{lang}.tex").write_text(
             diagnostics_table(test_diags, lang), encoding="utf-8")
 
-    print("Verified and rendered V2_8_Codex tables (20 conditions, 11 test contrasts, 14 test diagnostics) in EN and KO.")
+    print("Verified and rendered manuscript tables (20 conditions, 11 test contrasts, 14 test diagnostics) in EN and KO.")
 
 
 if __name__ == "__main__":

@@ -23,7 +23,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_OUTPUT = ROOT / 'Data/runs/hique_v10_input_resolution_20261009/experiment'
-V9_NOTEBOOK = ROOT / 'experiments/hique/v9_interpretation_study/pipeline.ipynb'
+V9_NOTEBOOK = ROOT / 'experiments/predictor/interpretation_study/pipeline.ipynb'
 V9_CODE_SHA256 = '71c41e91e0a3dacb095d94f07513e5d263eb34b92857aa7c2ea8271de1cd64d5'
 POLICIES = ('FIRST', 'LAST', 'SAME_ROOT_CONCAT', 'SAME_ROOT_MEAN')
 SEEDS = (101, 211, 307, 401, 503)

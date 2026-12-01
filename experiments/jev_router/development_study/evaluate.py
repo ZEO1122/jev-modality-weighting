@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from experiments.jev_router.hique_v10 import evaluate as prior
+from experiments.jev_router.serialization_study import evaluate as prior
 from . import common, experiment, registry
 
 

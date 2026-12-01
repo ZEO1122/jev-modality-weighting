@@ -10,8 +10,8 @@ import shutil
 import numpy as np
 
 from .common import OUTPUT, V1_OUTPUT, canonical, digest, private_output, read_json, write_json
-from experiments.jev_router.hique_v10.sidecar import load_tokenizer
-from experiments.jev_router.hique_v10.serialize import pool_blocks
+from experiments.jev_router.serialization_study.sidecar import load_tokenizer
+from experiments.jev_router.serialization_study.serialize import pool_blocks
 
 REPRESENTATION = 'frozen_CLS510_content_length_weighted_block_mean'
 

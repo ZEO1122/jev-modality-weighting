@@ -22,7 +22,7 @@ import time
 import numpy as np
 
 from . import common, judgments
-from experiments.jev_router.hique_v10 import jev_adapter as transport
+from experiments.jev_router.serialization_study import jev_adapter as transport
 
 PROFILES = ('E0', 'EA', 'EV', 'EAV', 'EAVC')
 PROVIDER = {'transport': 'typesafe', **transport.PROVIDERS['typesafe']}
